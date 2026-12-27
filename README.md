@@ -8,6 +8,16 @@ $B=G\cap\{\pm1,\ldots,\pm h\}$. Write $H(N,h)$ for the largest size
 of an inclusion-minimal family of translates $u^{-1}B$ with empty
 intersection. Such a family is a certificate that no multiplier works.
 
+Imagine receiving a modular vector whose coordinates share an unknown
+unit scale. A fit recovers a scale under which every coordinate is small.
+A short certificate identifies a few coordinates that rule out every scale.
+
+There is also a covering question. Put $C=G\setminus B$. How large can
+a cover of $G$ by translates of $C$ be if removing any member breaks it?
+When $N$ is prime and $N>4h^2+1$, two translates suffice to cover $G$,
+yet the largest inclusion-minimal cover grows without bound as $h$ grows.
+The two questions have exactly the same certificate size.
+
 ## The exact formula
 
 For $N>h^2$, $h\ge15$ and every integer through $h$ a unit modulo $N$,
@@ -24,9 +34,15 @@ and $N=19^2,h=18$, the four indices $30,15,10,6$ attain the bound.
 For arbitrary $N>h^2$, list the primes coprime to $N$ as
 $\ell_1<\ell_2<\cdots$. If $\ell_2\ell_3\le h$, replace the test in
 the maximum by $\ell_2\cdots\ell_j\le h$. This statement and the
-sharp examples are verified in Lean. A separate proof on paper extends
-the range to $jN>4h^2$.
+sharp examples are verified in Lean. The paper arguments give sufficient conditions
+$jN>4h^2$ and $j^3N>32h^2$ beyond the formalized result.
+The draft also relates the answer to the sparsest integer solutions of
+a single equation. The prime-product bound in that setting has prior
+literature, as detailed in the reviews below.
 
+* [Manuscript source](latex/main.tex) and [build instructions](#build-the-paper)
+* [Group covers, transversals and Bohr sets](notes/literature-translates.md)
+* [Sparse integer solutions, reconstruction and lattice geometry](notes/literature-geometry.md)
 * [Proof and examples](notes/theorem.md)
 * [Extension using lattice area](notes/lattice.md)
 * [Related work, open problems and publication considerations](notes/references.md)
@@ -62,9 +78,26 @@ three for 3, 5 and 7, and four for 11, 13, 17, 19 and 23.
 ## Reproduce the finite search
 
 ```sh
-cargo run --release --manifest-path experiments/Cargo.toml
+cargo run --release --locked --manifest-path experiments/Cargo.toml
 ```
 
 This enumerates signed unit subsets containing 1, of sizes two through
 four at 3, 5, 7, 11 and 13. The Rust code found small critical examples.
 Lean checks the claims separately.
+
+To reproduce the four-element orbit and determinant table through 31, run
+
+```sh
+cargo run --release --locked --manifest-path experiments/Cargo.toml --example four
+```
+
+## Build the paper
+
+With a standard TeX Live installation and latexmk, run
+
+```sh
+cd latex
+latexmk -pdf -halt-on-error main.tex
+```
+
+This creates `latex/main.pdf`. Generated TeX files and the PDF are ignored by Git.

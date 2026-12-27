@@ -1,0 +1,28 @@
+\begin{corollary}[A support interpretation]\label{cor:support}
+Let $S_N(h)$ be the maximum, over finite rows of positive integers
+$b_i\le h$ coprime to $N$ with collective gcd one, of the smallest
+number of nonzero coefficients in $\sum_i b_i z_i=1$, $z_i\in\Z$.
+Under the equality hypotheses of Theorem~\ref{thm:exact} or
+Theorem~\ref{thm:cubic}, we have $H(N,h)=1+S_N(h)$.
+\end{corollary}
+\begin{proof}
+Choose a smallest subrow of gcd one, of size $s$. By B\'ezout this
+size is the minimum support. For $s\ge2$, each omission leaves a gcd
+divisible by some prime $q_i$. These primes are distinct and coprime
+to $N$, and $b_i$ is divisible by all of them except $q_i$.
+The entry corresponding to the least prime is therefore at least
+$\ell_2\cdots\ell_s$. Thus $s\le j$, trivially also for $s=1$.
+Conversely, with $P=\ell_1\cdots\ell_j$, the row $(P/\ell_i)_{i=1}^j$
+has gcd one and requires every entry modulo its omitted prime.
+Its largest entry is $L_j\le h$. Hence $S_N(h)=j$, proving the claim
+by the stated theorems.
+\end{proof}
+In fact the proof below directly produces such a row from any
+compatible obstruction of size $m\ge4$. Divide the positive entries
+other than the largest by their collective gcd $d_*$. The resulting
+entries are at most $h$ by the deletion bound. Each further omission
+leaves a common factor $d_i>1$ since $d_i$ and $d_*$ are coprime
+(Section~\ref{sec:primes}). Thus all $m-1$ entries are indispensable.
+When $\gcd(h!,N)=1$, the upper estimate for this row also follows
+directly from~\cite[Theorem 1]{DL}, since the right hand side one
+already requires full support.

@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Helly numbers of multiplicative translates\\of short modular intervals}
+\author{Working draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many coordinates certify that a vector of units modulo $N$ has no
+unit multiple with all signed representatives in $[-h,h]$?
+Let $\ell_1<\ell_2<\cdots$ be the primes coprime to $N$, and suppose
+$h\ge\ell_2\ell_3$. For $N>h^2$ the sharp universal bound is $j+1$,
+where $j$ is largest with $\ell_2\cdots\ell_j\le h$.
+We recover a primitive integer vector from solutions on proper subsets
+and relate the threshold to the minimum support of integer solutions
+of a single equation.
+This also classifies minimal obstructions of size at least five and
+counts extremizers at the thresholds. A lattice argument extends the
+formula to $j^3N>32h^2$. The exact bound in the range $N>h^2$ has a
+Lean formalization. We distinguish its scope from the further results
+proved here.
+\end{abstract}
+
+\section{The certificate problem}
+
+Consider a modular vector whose coordinates have a common unknown unit
+scale. One may ask whether a choice of scale makes every coordinate small.
+For instance, modulo $289$ the four coordinates $30,15,10,6$ cannot
+simultaneously have absolute value at most $16$ after rescaling.
+Yet removing the first coordinate leaves three small integers, and
+removing any of the others allows division by $2$, $3$ or $5$, respectively.
+We ask how large such a minimal certificate of infeasibility can be.
+A bound depending only on $h$ would limit the number of coordinates
+one needs to exhibit even when both the modulus and the dimension grow.
+
+For integers $N>1$ and $h\ge1$, put
+\[
+ G=(\Z/N\Z)^\times,\qquad
+ B=G\cap\{\pm1,\ldots,\pm h\}\pmod N,\qquad F_u=u^{-1}B\quad(u\in G).
+\]
+A family $U=(u_i)_{i\in I}$ of units \emph{fits} if some $a\in G$ has
+$au_i\in B$ for every $i$. Such an $a$ lies in $\bigcap_i F_{u_i}$.
+Equivalently, $U$ lies in a single translate $a^{-1}B$.
+The Helly number $H(N,h)$ is the least nonnegative integer $H$ such that
+every finite non-fitting family has a non-fitting subfamily of size at
+most $H$. An inclusion-minimal non-fitting family is an
+\emph{obstruction}. Thus $H$ is the maximum obstruction size, with value
+zero if none exists. Taking complements shows that
+$H$ is the maximum size of an irredundant cover of $G$ by translates of
+$G\setminus B$. In particular the question concerns the largest possible
+minimal cover, even when a smaller cover exists.
+
+\input{literature}
+
+\section{The exact bound}\label{sec:main}
+List the primes coprime to $N$ as $\ell_1<\ell_2<\cdots$ and write
+$L_k=\prod_{i=2}^k\ell_i$ for $k\ge2$.
+\begin{theorem}\label{thm:exact}
+Suppose $N>h^2$. If $h\ge L_3$, let $j$ be determined by
+$L_j\le h<L_{j+1}$. Then
+\[
+ H(N,h)=j+1.
+\]
+If $h<L_3$, then $H(N,h)\le4$.
+\end{theorem}
+We prove the bound in Sections~\ref{sec:fit} and~\ref{sec:primes}.
+Section~\ref{sec:cubic} extends the equality to $j^3N>32h^2$.
+\begin{corollary}\label{cor:full}
+If $N>h^2$, $h\ge15$ and $\gcd(h!,N)=1$, then with $P_k$ the product
+of the first $k$ primes,
+\[
+ H(N,h)=1+\max\{k:P_k\le2h\}.
+\]
+In particular the answer is four for $15\le h<105$ and five for
+$105\le h<1155$. Along any such sequence with $h\to\infty$,
+$H(N,h)\sim\log h/\log\log h$.
+\end{corollary}
+\begin{proof}
+Every prime in a product $L_k\le h$ is at most $h$, so the initial
+eligible primes through this threshold are the ordinary primes.
+The same holds for $P_k/2\le h$ with $k\ge2$. The prime number theorem
+gives $\log P_k\sim k\log k$. Bounding $\log(2h)$ between
+$\log P_j$ and $\log P_{j+1}$ yields the asymptotic by inversion.
+\end{proof}
+
+input{support}
+
+\section{Rigidity and primitive representatives}\label{sec:fit}
+
+Work with $N>2h$ so that a fit has unique signed representatives
+$x_i\in[-h,h]$ of $au_i$. They are nonzero.
+An obstruction contains no two indices equal up to sign, since one of
+the corresponding constraints would be redundant. On such a family
+the absolute values in any fit are distinct.
+
+\begin{lemma}[Rigidity]\label{lem:rigid}
+Let $N>h^2$. On at least three indices distinct up to sign, any two
+fits have rationally proportional vectors of representatives.
+\end{lemma}
+\begin{proof}
+Write $x,y$ for the vectors and $D_{ik}=x_i y_k-x_k y_i$.
+The columns are proportional modulo $N$, so $N\mid D_{ik}$.
+Since $|D_{ik}|\le2h^2<2N$, a nonzero determinant has magnitude $N$.
+This requires opposite signs for $x_i y_i$ and $x_k y_k$, since two
+cross products of the same sign differ by less than $N$.
+If $D_{ij}\ne0$, a third index $k$ therefore has either $D_{ik}=0$
+or $D_{jk}=0$. Now
+\[
+ D_{ij}x_k=D_{ik}x_j-D_{jk}x_i
+\]
+forces $|x_k|\in\{0,|x_i|,|x_j|\}$, which is impossible.
+\end{proof}
+
+For an obstruction of size $m$, choose a fit for each deletion of a
+single index. Call these choices \emph{compatible} if every pair of
+their vectors is rationally proportional on the common $m-2$ indices.
+Lemma~\ref{lem:rigid} ensures compatibility for $m\ge5$ and $N>h^2$.
+The next argument also applies under other conditions ensuring compatibility.
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $N>2h$. An obstruction of size $m\ge4$ with compatible choices
+admits a primitive vector $W\in\Z^m$ of nonzero coordinates, each
+coprime to $N$, with $W_i\equiv a u_i\pmod N$ for some common unit $a$.
+Writing $d_i=\gcd_{k\ne i}|W_k|$, we have
+\begin{equation}\label{eq:primitive}
+ M=\max_k|W_k|>h,\qquad \max_{k\ne i}|W_k|\le h d_i\quad(1\le i\le m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix one deletion vector and scale each other vector by a rational
+constant to agree with it on their intersection. Any two rescaled
+vectors agree on at least one coordinate shared with the fixed vector
+since $m\ge4$. This nonzero coordinate fixes the proportionality
+factor on their whole intersection. The rescaled vectors consequently
+define a single rational vector. Clear denominators and divide by the
+collective gcd to obtain $W$.
+
+For deletion $i$ the original vector of representatives equals
+$c_i(W_k/d_i)_{k\ne i}$ for an integer $c_i\ne0$ by B\'ezout's identity
+applied to the primitive restriction. This gives the second inequality
+of~\eqref{eq:primitive}. Each $c_i$ divides a unit representative,
+so it is coprime to $N$. On retaining any pair $k,l$ we may thus cancel
+$c_i$ in the cross congruence and multiply by $d_i$ to obtain
+$W_k u_l\equiv W_l u_k\pmod N$. A prime dividing both $N$ and one
+coordinate of $W$ would divide all coordinates, contradicting primitivity.
+Thus $a=W_k/u_k$ is a common unit modulo $N$. If $M\le h$, it fits
+the whole family.
+\end{proof}
+
+\section{Distinct prime divisors and sharpness}\label{sec:primes}
+
+\begin{proposition}\label{prop:cost}
+Under the assumptions of Lemma~\ref{lem:glue}, $h\ge L_{m-1}$.
+\end{proposition}
+\begin{proof}
+Write $*$ for the index attaining $M$. The $d_i$ are pairwise coprime
+since a common prime of two of them would divide the entire vector.
+For $i\ne *$, $d_i$ divides $M$ and $d_i\ge M/h>1$.
+Order these $m-1$ integers as $d_1<\cdots<d_{m-1}$. Each supplies
+a distinct prime coprime to $N$. The first $i$ of them thus supply
+$i$ such primes at most $d_i$, so $d_i\ge\ell_i$. It follows that
+\[
+ h\ge M/d_1\ge d_2\cdots d_{m-1}\ge L_{m-1}.
+\]
+\end{proof}
+
+\begin{lemma}[Construction]\label{lem:construct}
+Let $j\ge3$, $h\ge L_j$ and $D=L_{j-1}$. If $N>h+h^2/D$, there is
+an obstruction of size $j+1$.
+\end{lemma}
+\begin{proof}
+Set $P=\ell_1 L_j$ and $C=\ell_1^b$ for the least $b\ge0$ with
+$M=CP>h$. Then $M\le\ell_1 h$, also for $b=0$, and $C\le h/L_j$.
+Use the units
+\[
+ M,\quad P/\ell_1,\ldots,P/\ell_j.
+\]
+Deleting $M$ permits multiplier one. Deleting $P/\ell_i$ permits
+division by $\ell_i$ since all remaining numbers are divisible by
+$\ell_i$ and at most $\ell_1 h$.
+For a purported full fit $y_0,\ldots,y_j$,
+\[
+ y_0\equiv C\ell_i y_i\pmod N,
+ \qquad |y_0-C\ell_i y_i|\le h+h^2/D<N .
+\]
+Consequently $y_0$ is divisible by the least common multiple of the
+$C\ell_i$, namely $M$. This contradicts $0<|y_0|\le h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+If $h\le2$, each translate has at most $2h$ elements and is closed
+under negation. Each deletion of an obstruction leaves a fit on
+distinct unsigned indices, hence at most $h$ of them. Thus $m\le h+1$.
+Otherwise $N>2h$, and for $m\ge5$ rigidity on every overlap gives
+$h\ge L_{m-1}$ by Proposition~\ref{prop:cost}. This rules out $m\ge5$
+when $h<L_3$ and $m\ge j+2$ otherwise. In the latter regime
+$D\ge3$ and $h\ge15$, so $N>h+h^2/D$ and the construction applies.
+\end{proof}
+
+\section{Classification and threshold counts}\label{sec:classes}
+
+Let $h\ge3$ and $N>h^2$ in this section. Two families are equivalent
+if they differ by permutation, individual signs and multiplication by
+a common unit. These operations preserve the obstruction property.
+
+\begin{theorem}\label{thm:classes}
+For $m\ge5$, reduction modulo $N$ gives a bijection from unordered
+sets of $m$ distinct positive integers coprime to $N$ satisfying
+$\gcd_i W_i=1$ and~\eqref{eq:primitive} onto equivalence classes of
+obstructions of size $m$. For $m=4$ the same statement holds on
+restricting the target to obstructions admitting compatible choices.
+In both cases $M\le h^2$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:glue} and individual changes of sign give the claimed
+positive representatives for every class in the target. They are
+distinct since equal absolute values would contradict distinctness
+up to sign modulo $N$.
+
+Conversely each deletion of a set of integers as above fits by division
+by $d_i$, a unit modulo $N$. These choices are compatible.
+The residues are distinct up to sign since any pair occurs together
+in one of these fits with distinct positive representatives at most
+$h<N/2$. A full fit would be proportional to the restriction of $W$
+on each deletion by Lemma~\ref{lem:rigid}, since $m-1\ge3$.
+The factors agree on the common nonzero coordinates. Their common
+value is a nonzero integer by primitivity, contrary to $M>h$.
+
+If two sets give equivalent families, match the indices and fix the
+relative signs. The common unit scale can be absorbed into the
+multipliers, so that both systems of deletion vectors fit the same
+residues. Applying rigidity on each deletion again gives a single
+rational proportionality between the two signed vectors. Primitivity
+forces its magnitude to be one, proving uniqueness of the positive set.
+Finally for distinct $i,l\ne *$, we have $d_i\mid M/d_l$ and
+$M/d_l\le h$. Thus $d_i\le h$ and $M\le hd_i\le h^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:count}
+At $h=L_j$ with $j\ge4$, the number of equivalence classes of
+obstructions of maximum size is
+\[
+ \sum_{\substack{r=\ell_1^a<\ell_2\\ a\ge1}}
+ \prod_{i=2}^j
+ \#\{t\in\Z:1\le t\le\ell_i/r,\ \gcd(t,N)=1\}.
+\]
+For $j=3$ this counts exactly the compatible classes of size four.
+\end{theorem}
+\begin{proof}
+With the ordering in Proposition~\ref{prop:cost}, equality throughout
+the product bound forces $d_i=\ell_i$ for $2\le i\le j$ and
+$M=d_1 h$. Since $1<d_1<\ell_2$ and $d_1$ is coprime to $N$, we have
+$d_1=r=\ell_1^a$ for some $a\ge1$. Pairwise coprimality gives
+$h d_*\mid W_1<M=rh$. Now $d_*<r<\ell_2$ and $d_*$ is coprime to
+both $N$ and $r$, so $d_*=1$. Thus all other coordinates are at most
+$h$. As $h\mid W_1$, we obtain
+\[
+ W_*=rh,\qquad W_1=h,\qquad W_i=\frac{rh}{\ell_i}t_i
+ \quad(2\le i\le j),
+\]
+where $1\le t_i\le\ell_i/r$ and $\gcd(t_i,N)=1$.
+Conversely each such choice gives a primitive set since $W_1$ omits
+the prime $\ell_1$ and $W_i$ omits $\ell_i$ for $i\ge2$. Each omitted
+prime divides every other entry, distinguishing the entries. Removing
+$W_*$, $W_1$ or $W_i$ allows division by $1$, $r$ or $\ell_i$,
+respectively. Thus~\eqref{eq:primitive} holds. The omitted primes
+recover the ordering uniquely, so Theorem~\ref{thm:classes} gives
+the stated count.
+\end{proof}
+
+When $\gcd(h!,N)=1$, the only possible $r$ is $2$, giving
+$\prod_{i=2}^j ((\ell_i-1)/2)$ classes. At $h=105$ these are the six
+sets $\{210,105,70,x,y\}$ with $x\in\{42,84\}$ and $y\in\{30,60,90\}$.
+
+\section{Beyond the square-root range}\label{sec:cubic}
+
+\begin{theorem}\label{thm:cubic}
+Suppose $L_j\le h<L_{j+1}$ with $j\ge3$. If $j^3N>32h^2$, then
+$H(N,h)=j+1$.
+\end{theorem}
+
+To see why overlap size matters, take two fits with multipliers $a,b$
+on $s$ common indices distinct up to sign. Their pairs of representatives
+$P_i=(x_i,y_i)$ belong to
+\[
+ \Lambda=\{(x,y)\in\Z^2:y\equiv c x\pmod N\},\qquad c\equiv b/a\pmod N.
+\]
+As in the congruence lattice method of~\cite{CG}, the basis $(1,c),(0,N)$ gives covolume $N$. If the fits are
+nonproportional, $K=\conv\{\pm P_i\}$ has dimension two.
+Its origin is interior and its $2s$ listed points are distinct. With
+$I$ interior and $B_0$ boundary points of $\Lambda$ in $K$, Pick's
+theorem in lattice coordinates gives
+\[
+ 4h^2\ge\operatorname{area}(K)=N(I+B_0/2-1)\ge Ns,
+\]
+since $I+B_0\ge2s+1$ and $I\ge1$. For deletion fits one can strengthen
+the linear dependence on $s$ by exploiting minimality.
+
+\begin{lemma}\label{lem:overlap}
+Suppose $N>2h$ and $N^2>6h^3$. In an obstruction of size $s+2$ with
+$s\ge3$, choose fits for two distinct deletions. If their restrictions
+to the $s$ common indices are nonproportional, then $s^3N\le32h^2$.
+\end{lemma}
+\begin{proof}
+Use $P_i$, $K$ and $\Lambda$ as above for the common indices.
+Let $2v$ be the number of vertices of $K$ and $t=s-v$.
+Write $L$ for the integer span of all $P_i$ and $L_V$ for the span of
+the vertices. Both have rank two.
+
+\smallskip\noindent\emph{Nonvertices.}
+Suppose $P_k$ is not a vertex. Take a third fit, deleting $k$ from
+the original family, and let $z_i$ denote its representatives.
+On the remaining common indices every three-row minor of the matrix
+with columns $x,y,z$ is divisible by $N^2$. To see this, subtract a suitable
+integer multiple of the first column from each of the others.
+Each minor has magnitude at most $6h^3$, hence vanishes. The first
+two columns still have rank two as all vertices remain up to sign.
+Thus there is a rational linear functional $f$ with $z_i=f(P_i)$
+on the remaining common indices. This conclusion also holds if just
+two independent rows remain. On all of $K$ we have $|f|\le h$ by
+convexity and symmetry.
+
+If $P_k=\sum_{i\ne k}n_iP_i$ for integers $n_i$ on the overlap,
+the first coordinate gives $u_k\equiv\sum_{i\ne k}n_i u_i\pmod N$
+by cancellation of $a$. Hence $f(P_k)=\sum_{i\ne k}n_i z_i$ is an
+integer representing the third multiplier times $u_k$. It extends
+that fit to all indices, contradicting infeasibility. Thus adjoining
+one representative of each nonvertex pair to $L_V$, in any order,
+enlarges the lattice at every step by index at least two. Therefore
+\begin{equation}\label{eq:index}
+ \delta=\covol(L_V)\ge 2^t\covol(L)\ge2^tN.
+\end{equation}
+
+\smallskip\noindent\emph{Vertices.}
+Traverse half the polygon counterclockwise with edges $e_1,\ldots,e_v$
+and put $e_{v+1}=-e_1$. Consecutive edges have positive determinant
+at least $\delta$ since they belong to $L_V$. Put
+$a_i=\|e_i\|_1$, $w_i=e_i/a_i$ and $D_i=\det(w_i,w_{i+1})$.
+Over the entire boundary each coordinate varies by twice its width.
+Symmetry and $K\subset[-h,h]^2$ give $\sum_{i=1}^v a_i\le4h$.
+The edge directions turn in order, so the $w_i$ lie successively on
+the half-boundary of the unit $\ell^1$ diamond from $w_1$ to $-w_1$.
+This arc has length two in the infinity norm, yielding
+\[
+ \sum_{i=1}^v D_i
+ =\sum_{i=1}^v\det(w_i,w_{i+1}-w_i)
+ \le\sum_{i=1}^v\|w_{i+1}-w_i\|_\infty\le2.
+\]
+H\"older's inequality and $a_{v+1}=a_1$ imply
+\[
+ v^3\delta\le
+ \left(\sum_{i=1}^v(D_i a_i a_{i+1})^{1/3}\right)^3
+ \le\left(\sum_{i=1}^v D_i\right)
+       \left(\sum_{i=1}^v a_i\right)^2\le32h^2.
+\]
+
+For $v\ge4$ we have $s^3\le v^3 2^{s-v}$, since
+$(1+1/v)^3\le2$ for each step, and~\eqref{eq:index} suffices.
+For $v=2$, two independent vertices give $\delta\le2h^2$.
+For $v=3$, two vertex pairs have the same sign of $x_i y_i$.
+They are independent since distinct extreme pairs cannot lie on a
+common line through the origin. Their cross products have the same
+sign, giving $\delta\le h^2$. In either case~\eqref{eq:index} gives
+$2^{s-3}N\le h^2$. Finally $s^3\le32\cdot2^{s-3}$ for $s\ge3$ by
+checking $3,4$ and using the same ratio bound.
+\end{proof}
+
+The index estimate admits a refinement. The $t$ nonvertex images
+generate $L/L_V$ irredundantly by the nonvertex argument. This finite
+abelian group has at most two cyclic factors, since $L$ has rank two.
+For $D_0=[L:L_V]$, the bound on nonredundant subsets
+in~\cite[Theorem 7]{AADLO} therefore gives
+\[
+ t\le\sum_{p\mid D_0}\min\{2,\nu_p(D_0)\},\qquad
+ \delta\ge N\prod_{i=1}^t p_{\lceil i/2\rceil}.
+\]
+Indeed each prime can contribute at most twice, so the smallest possible
+product uses the smallest primes twice in succession. This improves
+the index estimate for $t\ge3$ and leaves the all-vertex case unchanged.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+We have $h\ge15\cdot4^{j-3}$ and $D=L_{j-1}\ge3\cdot2^{j-3}$.
+Since $j^3\le32\cdot2^{j-3}$, the hypothesis gives
+$N>h^2/2^{j-3}$, so $N^2>15h^3$ and $N>3h^2/D\ge3\ell_j h$.
+In an obstruction of size $m\ge j+2$ the overlap size $s=m-2$
+would satisfy $s^3N>32h^2$. Lemma~\ref{lem:overlap} thus forces
+compatibility. Proposition~\ref{prop:cost} would give
+$h\ge L_{m-1}\ge L_{j+1}$, a contradiction. Finally $N>h+h^2/D$,
+so Lemma~\ref{lem:construct} supplies the matching obstruction.
+\end{proof}
+
+\section{The exceptional case of four indices}\label{sec:four}
+
+Return to $h\ge3$ and $N>h^2$. Two deletions of a four-element
+obstruction retain just two common indices. For each pair of deletions
+$i,j$ and common indices $k,l$, form
+\[
+ \Delta_{ij}=x^{(i)}_k x^{(j)}_l-x^{(i)}_l x^{(j)}_k,
+\]
+where $x^{(i)}$ is the vector fitting deletion $i$.
+Every $\Delta_{ij}$ belongs to $\{0,\pm N\}$. Whether it vanishes is
+independent of choices by rigidity on each retained triple. In
+particular compatibility is equivalent to all six determinants vanishing.
+
+\begin{proposition}
+The number of nonzero $\Delta_{ij}$ is even. It is zero if
+$N>h^2+(h-1)^2$.
+\end{proposition}
+\begin{proof}
+Write $\sigma_{ik}$ for the sign of $x^{(i)}_k$. A nonzero determinant
+is equivalent to the two cross products having opposite signs, since
+each has magnitude below $N$. Thus it occurs precisely when
+$\sigma_{ik}\sigma_{jl}\sigma_{il}\sigma_{jk}=-1$. In the product over
+all six pairs each sign occurs twice.
+For the second assertion, the two absolute values from each deletion
+are distinct and at most $h$. The Euclidean norm of each restricted
+vector is at most $\sqrt{h^2+(h-1)^2}$. The determinant is bounded
+by the product of their norms.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+If $\ell_2\le h<L_3$ and $N>h^2+(h-1)^2$, then $H(N,h)=3$.
+In particular this applies for $3\le h<15$ when $\gcd(h!,N)=1$
+and the stated modulus bound holds.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:exact} it suffices for the upper bound to exclude
+size four. The proposition forces compatibility, which contradicts
+Proposition~\ref{prop:cost} since $h<L_3$.
+Take $P=\ell_1\ell_2$ and $M=CP$ for the least power $C=\ell_1^b$,
+$b\ge0$, with $M>h$. As before $M\le\ell_1 h$.
+The three entries $M,\ell_2,\ell_1$ fit after each deletion by
+division by $1,\ell_1,\ell_2$, respectively. A full fit would have
+representatives $y_0,y_1,y_2$ with
+$\ell_1y_1\equiv\ell_2y_2\pmod N$. Here
+$|y_1|$ and $|y_2|$ are distinct as
+$\ell_1,\ell_2$ are distinct up to sign. The determinant bound of the
+proposition applied to $(\ell_2,\ell_1)$ and $(y_1,y_2)$ gives
+equality over the integers. Thus $y_i=tP/\ell_i$ for $i=1,2$ and
+some nonzero integer $t$ with $|t|\le h/\ell_2$.
+The multiplier is $t$ modulo $N$. Since
+\[
+ h<|t|M\le (\ell_1/\ell_2)h^2\le h^2-h<N-h,
+\]
+this cannot represent $y_0$ modulo $N$.
+\end{proof}
+
+\subsection{Finite enumeration}
+Table~\ref{tab:four} records a computation at $N=p^2$ and $h=p-1$.
+Scale one index to $1$ and take absolute least residues for the others.
+For each remaining unit $u$ store the set of $1\le a<p$ with $au\in B$.
+Intersections of these sets test all subfamilies containing $1$,
+because a multiplier fitting $1$ is represented up to sign in this
+range. For triples omitting $1$, test all units up to sign. Keep a
+quadruple exactly when every triple fits and the quadruple fails.
+To count orbits, try each of the four indices as anchor, sort each
+result and keep the lexicographically least tuple. This avoids any
+assumption that the scaling action is free.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{Nonzero determinants}\\
+\cmidrule(lr){4-7}
+$p$ & Anchored & Orbits & 0 & 2 & 4 & 6\\
+\midrule
+ 7 & 0 & 0 & 0 & 0 & 0 & 0\\
+11 & 12 & 3 & 0 & 2 & 1 & 0\\
+13 & 6 & 2 & 0 & 1 & 1 & 0\\
+17 & 41 & 12 & 2 & 7 & 2 & 1\\
+19 & 52 & 13 & 3 & 0 & 10 & 0\\
+23 & 104 & 26 & 10 & 9 & 7 & 0\\
+29 & 372 & 94 & 20 & 40 & 33 & 1\\
+31 & 388 & 97 & 20 & 31 & 46 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Four-element obstructions. Anchored counts unsigned sets containing
+$1$ before taking the quotient by scaling. The last four columns partition
+the orbits.}\label{tab:four}
+\end{table}
+
+For instance at $p=17$ only two of twelve orbits have compatible choices.
+Thus restricting the search to primitive sets from
+Theorem~\ref{thm:classes} misses most of the orbits in this case.
+
+\section{Consequences and questions}
+
+For simultaneous modular approximation the formula gives a local
+criterion. Under either Theorem~\ref{thm:exact} with $h\ge L_3$ or
+Theorem~\ref{thm:cubic}, a vector has a unit multiple in the signed box
+if each restriction to at most $j+1$ coordinates has such a multiple.
+The multiplier may vary between restrictions. Equivalently, any cover
+of $G$ by translates of $G\setminus B$ contains a subcover of size at
+most $j+1$, with equality required for some covers.
+
+There is also a direct method for finding a certificate. Given a
+non-fitting family, retain an anchor $u$. Its possible multipliers
+are $b/u$ for $b\in B$. For each such multiplier retain one coordinate
+that it fails. This produces a non-fitting family of size at most
+$1+|B|$, including the anchor. Delete redundant coordinates in any
+order, testing feasibility by enumerating multipliers at a remaining
+coordinate. A deletion once found necessary stays necessary as the
+family shrinks, by monotonicity of feasibility. The final obstruction
+has size at most $j+1$ in the stated range.
+
+Several questions remain. How large can $N$ be relative to $h$ when the
+formula fails? In particular, is the cubic dependence on overlap size
+in Lemma~\ref{lem:overlap} optimal for actual obstructions? Which graphs
+on four deletions arise by joining pairs with nonzero determinant?
+Can the incompatible orbits be parametrized? Finally, how far into the
+range of Theorem~\ref{thm:cubic} does uniqueness of primitive
+representatives persist? The overlap lemma concerns distinct deletions
+of a minimal obstruction, whereas uniqueness compares different fits
+for the same deletion.
+
+\appendix
+\section{Verification and reproducibility}
+
+The Lean library proves the equality in Theorem~\ref{thm:exact} for
+$h\ge L_3$ and the exact formula of Corollary~\ref{cor:full}.
+The declarations \texttt{exact\_formula}, \texttt{primorial\_formula}
+and \texttt{HellyNumber.translates} in the namespace
+\texttt{HellyNumbers} give the arithmetic statements and the translation
+to arbitrary finite intersections, including sharpness. The library
+also treats $N=p^2$, $h=p-1$ for odd primes through $23$ separately.
+The formal proof of sharpness uses the same family as
+Lemma~\ref{lem:construct} under the hypothesis $N>h^2$.
+The support interpretation, asymptotic, classification, threshold counts,
+cubic extension and Corollary~\ref{cor:small} are paper arguments.
+The table is an independent finite computation.
+This working draft was prepared with AI assistance and awaits
+independent mathematical and bibliographic review.
+
+The files \texttt{lean-toolchain} and \texttt{lake-manifest.json}
+specify the toolchain and dependencies. Run the following commands
+from the repository root.
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+The audit prints axiom dependencies of the selected declarations.
+To reproduce Table~\ref{tab:four} with Rust and Cargo, run
+\begin{verbatim}
+cargo run --release --locked --manifest-path experiments/Cargo.toml \
+  --example four
+\end{verbatim}
+\input{references}
+\end{document}

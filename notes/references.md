@@ -1,8 +1,13 @@
 # Related work and next questions
 
-**Proof obligation.** Establish whether known results supply an upper bound
-on the size of a minimal non-fitting family, particularly when $h^2\ge N$.
-The references below describe precisely what enters the argument.
+Start with the [arithmetic and geometry review](literature-geometry.md)
+for the closest known overlap. The one-row support inequality and
+prime-omission construction are prior work. The [group and hypergraph
+review](literature-translates.md) compares the quantifiers in related
+covering problems. The [research program](program.md) separates the
+formalized results from the paper arguments.
+
+## Background to the original bound
 
 * M. Domokos and E. Szabó, [Helly dimension of algebraic groups](https://arxiv.org/abs/0911.0404).
   Their Helly parameter concerns cosets. Here the translated set is a
@@ -28,25 +33,17 @@ The references below describe precisely what enters the argument.
 1. Determine the first genuine failure of the product formula as the
    interval grows for a fixed modulus. The area bound supplies a sufficient
    condition. Equality or failure of that condition does not give a counterexample.
-2. Classify extremal configurations up to signed indices and common scaling.
-   For minimal obstructions of size at least five, inspect the primitive
-   glued vector and its private divisors in the [upper bound](theorem.md).
-   A product just below the threshold severely restricts their prime factors.
+2. Extend the [threshold enumeration](extremal.md) to radii between successive thresholds.
 3. Classify the possible patterns of nonzero determinants in four-element obstructions.
 4. Treat asymmetric intervals and unions of intervals only after identifying
    a substitute for rigidity, or a reason it must fail.
 
 ## Publication
 
-This is a working research record. A targeted literature search located
-no identical formula. That is not a determination of priority. The precise
-contribution to evaluate is the threshold, the matching construction and
-the extension beyond the square-root range. The result has potential as
-a short paper in combinatorial number theory.
-
-[INTEGERS](https://math.colgate.edu/~integers/) and the
-[Bulletin of the Australian Mathematical Society](https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/information/about-this-journal)
-are possible venues. These notes and proofs were developed with AI assistance.
-Independently review the proofs, references and novelty before submission.
-[INTEGERS' instructions](https://math.colgate.edu/~integers/submit.html)
-require author-written prose and disclosure of AI assistance.
+The search found precise antecedents for the arithmetic. It did not
+establish priority for the modular theorem. Evaluate the reduction, the
+extra coordinate in the sharp construction, the classification and
+the larger range separately. The manuscript is an AI-assisted working
+draft. Independently verify the mathematics, attribution and novelty
+before circulation. Check current venue rules on authorship and disclosure
+before preparing a submission.
