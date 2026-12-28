@@ -98,3 +98,11 @@ tests all 935 admissible low-radius cases through modulus 250 and a
 further case at $(N,h)=(315,8)$. The tests compare the formula to
 intersections of modular multiplier sets without assuming an upper
 bound on the obstruction size.
+
+The proof snapshot for this revision is
+**0acb3ff93503a155d762271df952d2992257bbe7**. A fresh extraction of
+the source ZIP passed the complete check script with only the pinned
+Lean packages reused. All 65 axiom reports, five Rust tests, five Python
+tests, the exact oracle comparison and the LaTeX build passed. The
+final manuscript adds the commit identifier and refines the abstract
+and bibliography layout. No public repository URL is configured.
