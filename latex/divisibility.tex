@@ -1,0 +1,45 @@
+\subsection{A divisibility criterion for classification}
+
+The converse and uniqueness in Theorem~\ref{thm:classes} can be proved
+without rigidity on arbitrary triples. The following size-dependent
+criterion uses the common divisors of a candidate primitive set.
+
+\begin{proposition}\label{prop:wide}
+Let $k\ge3$, $N>2h$ and $NP_{k-2}>2h^2$, where $P_r$ is the product
+of the first $r$ ordinary primes. For $m=k+1$, reduction gives a
+bijection between the primitive sets in Theorem~\ref{thm:classes}
+and the compatible obstruction classes. The bound $M\le h^2$ persists.
+\end{proposition}
+\begin{proof}
+Fix a candidate set $W$ and write $W_*=M$. As in
+Proposition~\ref{prop:cost}, the $k$ deletion gcds $d_l$ with $l\ne *$
+are pairwise coprime integers greater than one. For $i\ne *$ put
+\[
+ Q_i=\prod_{l\ne *,i}d_l.
+\]
+This product divides both $M$ and $W_i$, and is coprime to $N$.
+For any one factor $d_l$ we have $M\le hd_l$, and the other $k-2$
+factors supply distinct primes. Consequently $MP_{k-2}\le hQ_i$.
+
+Let $y$ represent any fit on a subset containing $*,i$. Both $N$ and
+$Q_i$ divide $My_i-W_i y_*$. Since
+\[
+ |My_i-W_i y_*|\le2hM\le 2h^2 Q_i/P_{k-2}<NQ_i,
+\]
+we obtain $My_i=W_i y_*$. A full fit would therefore be an integral
+multiple of $W$ by primitivity, impossible since $M>h$ and $y_*\ne0$.
+Division by $d_l$ on each deletion gives compatible fits. As in
+Theorem~\ref{thm:classes}, these fits separate every pair up to sign
+and the same gcd argument gives $M\le h^2$.
+
+For uniqueness, align a second primitive set with $W$ by the
+permutation and individual signs in the equivalence. For each $i\ne *$
+take a deletion retaining $*,i$. Its divided second vector, with the
+aligned signs, fits this subset of $W$ after absorbing the common unit
+into the multiplier. Cancelling the division factor in the identity
+above shows that the two aligned vectors have the same ratio at every
+index to their entry at $*$. They are primitive, so their ratio is
+$\pm1$. Taking absolute values recovers the same set. Finally
+Lemma~\ref{lem:glue} supplies a primitive set for every compatible
+obstruction.
+\end{proof}

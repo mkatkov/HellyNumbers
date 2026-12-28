@@ -1,0 +1,19 @@
+\begin{corollary}\label{cor:cubicclasses}
+Under Theorem~\ref{thm:cubic}, every deletion of an extremizer has
+a unique rational direction of fits. The primitive classification
+holds for compatible extremizers and at $h=L_j$ their number of classes
+is given by Theorem~\ref{thm:count}. For $j\ge4$ this covers all
+extremizers if either $N>h^2$ or $(j-1)^3N>32h^2$.
+\end{corollary}
+\begin{proof}
+A deletion has size $j$, so Lemma~\ref{lem:overlap} applied to that
+subset forces proportionality. To obtain the converse for candidate
+primitive sets, observe that $16P_{j-2}\ge j^3$. At $j=3$ this is
+$32\ge27$, and at each step the left side grows by a factor at least
+three while the right side grows by at most $64/27$. Thus
+$NP_{j-2}>2h^2$, and Proposition~\ref{prop:wide} applies with $k=j$.
+The enumeration of primitive sets at equality uses only the deletion
+gcds and the threshold. Finally two different deletions overlap on
+$j-1$ indices. For $j\ge4$ the asserted alternatives give compatibility
+by Lemma~\ref{lem:rigid} or Lemma~\ref{lem:overlap}, respectively.
+\end{proof}

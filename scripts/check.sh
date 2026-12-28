@@ -29,7 +29,9 @@ python3 scripts/check_tables.py
 if grep -E 'undefined references|Citation .* undefined|Overfull' latex/main.log; then
     exit 1
 fi
-if ! grep -Fq '\newlabel{cor:support}' latex/main.aux; then
-    echo "Missing support corollary in compiled manuscript." >&2
-    exit 1
-fi
+for label in cor:support prop:wide cor:cubicclasses thm:fifteen; do
+    if ! grep -Fq "\newlabel{$label}" latex/main.aux; then
+        echo "Missing label $label in compiled manuscript." >&2
+        exit 1
+    fi
+done

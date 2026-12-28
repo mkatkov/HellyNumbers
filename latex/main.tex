@@ -19,17 +19,19 @@
 \begin{abstract}
 How many coordinates certify that a vector of units modulo $N$ has no
 unit multiple with all signed representatives in $[-h,h]$?
-Let $\ell_1<\ell_2<\cdots$ be the primes coprime to $N$, and suppose
-$h\ge\ell_2\ell_3$. For $N>h^2$ the sharp universal bound is $j+1$,
-where $j$ is largest with $\ell_2\cdots\ell_j\le h$.
-We recover a primitive integer vector from solutions on proper subsets
-and relate the threshold to the minimum support of integer solutions
-of a single equation.
-This also classifies minimal obstructions of size at least five and
-counts extremizers at $h=L_j$ for $j\ge4$. A lattice argument extends the
-formula to $j^3N>32h^2$. The exact bounds, the classification and the
-threshold count have been formalized in Lean. A verified finite search
-also determines $H(N,15)$ for every $N>30$ coprime to $15!$.
+Let $\ell_i$ be the primes coprime to $N$ in increasing order,
+$L_k=\prod_{i=2}^k\ell_i$, and $L_j\le h<L_{j+1}$ with $j\ge3$.
+We prove that the sharp bound is $j+1$ whenever
+$N>h^2\min\{1,32/j^3\}$. We recover a primitive integer direction
+from compatible deletion fits and relate the bound to minimum support
+in a single integer equation. In the lattice argument, minimality
+forces each nonvertex to enlarge a lattice, complementing a classical
+area estimate for the vertices. We classify compatible extremizers
+and count their classes at $h=L_j$. For $N>h^2$ this includes every
+extremizer of size at least five. Four-point extremizers may be
+incompatible. Lean verifies the exact bounds, the arithmetic
+classification and the representative count. A verified search also
+determines the answer at radius $15$ for all $N>30$ coprime to $15!$.
 \end{abstract}
 
 \section{The certificate problem}
@@ -58,7 +60,7 @@ most $H$. An inclusion-minimal non-fitting family is an
 \emph{obstruction}. Thus $H$ is the maximum obstruction size, with value
 zero if none exists. Taking complements shows that
 $H$ is the maximum size of an irredundant cover of $G$ by translates of
-$G\setminus B$. In particular the question concerns the largest possible
+$G\setminus B$, again with value zero if there is no cover. In particular the question concerns the largest possible
 minimal cover, even when a smaller cover exists.
 
 \input{literature}
@@ -75,7 +77,9 @@ $L_j\le h<L_{j+1}$. Then
 If $h<L_3$, then $H(N,h)\le4$.
 \end{theorem}
 We prove the bound in Sections~\ref{sec:fit} and~\ref{sec:primes}.
-Section~\ref{sec:cubic} extends the equality to $j^3N>32h^2$.
+Section~\ref{sec:cubic} also proves equality when $j^3N>32h^2$.
+Together these conditions give $N>h^2\min\{1,32/j^3\}$.
+The improvement begins at $j=4$.
 \begin{corollary}\label{cor:full}
 If $N>h^2$, $h\ge15$ and $\gcd(h!,N)=1$, then with $P_k$ the product
 of the first $k$ primes,
@@ -105,7 +109,7 @@ the corresponding constraints would be redundant. On such a family
 the absolute values in any fit are distinct.
 
 \begin{lemma}[Rigidity]\label{lem:rigid}
-Let $N>h^2$. On at least three indices distinct up to sign, any two
+Let $N>2h$ and $N>h^2$. On at least three indices distinct up to sign, any two
 fits have rationally proportional vectors of representatives.
 \end{lemma}
 \begin{proof}
@@ -266,7 +270,7 @@ obstructions of maximum size is
  \prod_{i=2}^j
  \#\{t\in\Z:1\le t\le\ell_i/r,\ \gcd(t,N)=1\}.
 \]
-For $j=3$ this counts exactly the compatible classes of size four.
+At $h=L_3$ the same expression with $j=3$ counts exactly the compatible classes of size four.
 \end{theorem}
 \begin{proof}
 With the ordering in Proposition~\ref{prop:cost}, equality throughout
@@ -281,8 +285,8 @@ $h$. As $h\mid W_1$, we obtain
  \quad(2\le i\le j),
 \]
 where $1\le t_i\le\ell_i/r$ and $\gcd(t_i,N)=1$.
-Conversely each such choice gives a primitive set since $W_1$ omits
-the prime $\ell_1$ and $W_i$ omits $\ell_i$ for $i\ge2$. Each omitted
+Conversely every common prime would divide $W_*=rh$. But $W_1$ omits
+the prime $\ell_1$ and $W_i$ omits $\ell_i$ for $i\ge2$ since $t_i<\ell_i$. Thus the set is primitive. Each omitted
 prime divides every other entry, distinguishing the entries. Removing
 $W_*$, $W_1$ or $W_i$ allows division by $1$, $r$ or $\ell_i$,
 respectively. Thus~\eqref{eq:primitive} holds. The omitted primes
@@ -293,6 +297,8 @@ the stated count.
 When $\gcd(h!,N)=1$, the only possible $r$ is $2$, giving
 $\prod_{i=2}^j ((\ell_i-1)/2)$ classes. At $h=105$ these are the six
 sets $\{210,105,70,x,y\}$ with $x\in\{42,84\}$ and $y\in\{30,60,90\}$.
+
+\input{divisibility}
 
 \section{Beyond the square-root range}\label{sec:cubic}
 
@@ -315,16 +321,16 @@ theorem in lattice coordinates gives
 \[
  4h^2\ge\operatorname{area}(K)=N(I+B_0/2-1)\ge Ns,
 \]
-since $I+B_0\ge2s+1$ and $I\ge1$. For deletion fits one can strengthen
+since $I+B_0\ge2s+1$ and $I\ge1$. For fits on a subset of an obstruction one can strengthen
 the linear dependence on $s$ by exploiting minimality.
 
 \begin{lemma}\label{lem:overlap}
-Suppose $N>2h$ and $N^2>6h^3$. In an obstruction of size $s+2$ with
-$s\ge3$, choose fits for two distinct deletions. If their restrictions
-to the $s$ common indices are nonproportional, then $s^3N\le32h^2$.
+Suppose $N>2h$ and $N^2>6h^3$. Let $S$ be any subset of
+$s\ge3$ indices of an obstruction. If two fits on $S$ have
+nonproportional representatives, then $s^3N\le32h^2$.
 \end{lemma}
 \begin{proof}
-Use $P_i$, $K$ and $\Lambda$ as above for the common indices.
+Use $P_i$, $K$ and $\Lambda$ as above for the indices in $S$.
 Let $2v$ be the number of vertices of $K$ and $t=s-v$.
 Write $L$ for the integer span of all $P_i$ and $L_V$ for the span of
 the vertices. Both have rank two.
@@ -345,8 +351,8 @@ convexity and symmetry.
 If $P_k=\sum_{i\ne k}n_iP_i$ for integers $n_i$ on the overlap,
 the first coordinate gives $u_k\equiv\sum_{i\ne k}n_i u_i\pmod N$
 by cancellation of $a$. Hence $f(P_k)=\sum_{i\ne k}n_i z_i$ is an
-integer representing the third multiplier times $u_k$. It extends
-that fit to all indices, contradicting infeasibility. Thus adjoining
+integer representing the third multiplier times $u_k$. The third fit already covers all indices
+outside $S$, so this extends it to the full family, contradicting infeasibility. Thus adjoining
 one representative of each nonvertex pair to $L_V$, in any order,
 enlarges the lattice at every step by index at least two. Therefore
 \begin{equation}\label{eq:index}
@@ -358,7 +364,7 @@ Traverse half the polygon counterclockwise with edges $e_1,\ldots,e_v$
 and put $e_{v+1}=-e_1$. Consecutive edges have positive determinant
 at least $\delta$ since they belong to $L_V$. Put
 $a_i=\|e_i\|_1$, $w_i=e_i/a_i$ and $D_i=\det(w_i,w_{i+1})$.
-Over the entire boundary each coordinate varies by twice its width.
+Thus $a_{v+1}=a_1$ and $w_{v+1}=-w_1$. Over the entire boundary each coordinate varies by twice its width.
 Symmetry and $K\subset[-h,h]^2$ give $\sum_{i=1}^v a_i\le4h$.
 The edge directions turn in order, so the $w_i$ lie successively on
 the half-boundary of the unit $\ell^1$ diamond from $w_1$ to $-w_1$.
@@ -391,7 +397,7 @@ The index estimate admits a refinement. The $t$ nonvertex images
 generate $L/L_V$ irredundantly by the nonvertex argument. This finite
 abelian group has at most two cyclic factors, since $L$ has rank two.
 For $D_0=[L:L_V]$, the bound on nonredundant subsets
-in~\cite[Theorem 7]{AADLO} therefore gives
+in~\cite[Theorem 7 and Lemma 1]{AADLO} therefore gives
 \[
  t\le\sum_{p\mid D_0}\min\{2,\nu_p(D_0)\},\qquad
  \delta\ge N\prod_{i=1}^t p_{\lceil i/2\rceil}.
@@ -410,6 +416,8 @@ compatibility. Proposition~\ref{prop:cost} would give
 $h\ge L_{m-1}\ge L_{j+1}$, a contradiction. Finally $N>h+h^2/D$,
 so Lemma~\ref{lem:construct} supplies the matching obstruction.
 \end{proof}
+
+\input{cubic-classes}
 
 \section{The exceptional case of four indices}\label{sec:four}
 
@@ -474,7 +482,7 @@ For each unit $u$ form a bit vector indexed by all residues $a$,
 with bit $a$ set exactly when $a$ is a unit and $au\in B$.
 Given a checked inverse $d$ of $u$, the set bits are precisely
 $\pm di\bmod N$ for $1\le i\le h$ coprime to $N$.
-Enumerate $1<x<y<z\le N/2$. Keep a quadruple exactly when all four
+Enumerate units $1<x<y<z\le N/2$. Keep a quadruple exactly when all four
 triple intersections are nonempty and the full intersection is empty.
 For instance, if adding $y$ leaves the intersection for $1,x$
 unchanged, adding $z$ cannot make $y$ indispensable. This permits
@@ -610,11 +618,10 @@ Several questions remain. How large can $N$ be relative to $h$ when the
 formula fails? In particular, is the cubic dependence on overlap size
 in Lemma~\ref{lem:overlap} optimal for actual obstructions? For which moduli does
 each of the six determinant graphs occur?
-Can the incompatible orbits be parametrized? Finally, how far into the
-range of Theorem~\ref{thm:cubic} does uniqueness of primitive
-representatives persist? The overlap lemma concerns distinct deletions
-of a minimal obstruction, whereas uniqueness compares different fits
-for the same deletion.
+Can the incompatible orbits be parametrized? For $j\ge4$, can incompatible extremizers
+occur when $N\le h^2$ and $(j-1)^3N\le32h^2<j^3N$?
+Here the fits on each deletion have a unique direction, but different
+deletions share only $j-1$ indices.
 
 \appendix
 \section{Verification and reproducibility}
@@ -634,7 +641,20 @@ an ordered chain from its exposed points. The declaration
 range. In the wider range combine \texttt{support\_formula} and
 \texttt{cubic\_formula}.
 
-For the classification and count, the following entries specify
+The classification argument in Proposition~\ref{prop:wide} was
+suggested in a referee report. In the formal proof the divisor can be
+smaller than $Q_i$. It suffices to retain one full deletion gcd and one
+prime from each remaining factor. The declaration
+\texttt{classification\_wide} uses the product condition directly.
+The declarations \texttt{classification\_cubic} and
+\texttt{threshold\_classification\_cubic} give the compatible cases of
+Corollary~\ref{cor:cubicclasses}. The additional overlap condition for
+all extremizers is implemented in \texttt{classification\_all\_cubic},
+and \texttt{Critical.deletion\_cubic} compares fits on a single deletion.
+The passage from signed reindexing to orbit counts is explained in the
+paper.
+
+For the original classification and count, the following entries specify
 the scope of the formalization.
 \begin{center}
 \begin{tabular}{ll}
@@ -660,13 +680,17 @@ For Table~\ref{tab:four}, \texttt{mem\_triples} and
 duplicate-free. The eight census lemmas check the numerical outputs
 and inverse identities by kernel reduction. The lemma
 \texttt{examples29} checks Table~\ref{tab:graphs}, including the order
-of the multipliers. The identification of canonical tuples with orbits
+of the multipliers. The six edge positions are
+$12,13,14,23,24,34$. Reversing the list exchanges disjoint edges,
+so reversal invariance of the incidence vector detects a matching
+among two-edge graphs and a cycle among four-edge graphs.
+The identification of canonical tuples with orbits
 and the interpretation of the graph bins are paper arguments, as are
 graph parity, the asymptotic, the separate Pick argument and the
 refined index product.
 
-This working draft was prepared with AI assistance and awaits
-independent mathematical and bibliographic review.
+This working draft was prepared with AI assistance and revised after
+a mathematical and bibliographic review.
 
 The files \texttt{lean-toolchain} and \texttt{lake-manifest.json}
 specify the toolchain and dependencies. Run the following commands

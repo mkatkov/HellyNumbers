@@ -43,3 +43,13 @@ open HellyNumbers
 #print axioms Search.census_23
 #print axioms Search.census_29
 #print axioms Search.census_31
+#print axioms PrimitiveLift.privateProduct
+#print axioms privateMinor
+#print axioms cube_product
+#print axioms PrimitiveLift.proportional_wide
+#print axioms PrimitiveLift.critical_wide
+#print axioms classification_wide
+#print axioms classification_cubic
+#print axioms classification_all_cubic
+#print axioms threshold_classification_cubic
+#print axioms Critical.deletion_cubic

@@ -15,3 +15,4 @@ import HellyNumbers.Search.Census19
 import HellyNumbers.Search.Census23
 import HellyNumbers.Search.Census29
 import HellyNumbers.Search.Census31
+import HellyNumbers.Wide

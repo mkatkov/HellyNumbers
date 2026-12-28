@@ -4,8 +4,8 @@
 Put $C=G\setminus B$ and $A=\{u^{-1}:u\in U\}$. Failure means $AC=G$.
 We fix $C$ and maximize the size of an inclusion-minimal complement $A$.
 Alon, Kravitz and Larson~\cite{AKL} instead ask when a prescribed set
-can be a minimal complement of some partner. Equivalently, $A$ must
-meet each $xC^{-1}$ for $x\in G$. Thus $H$ is the upper transversal
+can be a minimal complement of some partner. For our fixed partner, $AC=G$ precisely when $A$ meets
+each $xC^{-1}$ for $x\in G$. Thus $H$ is the upper transversal
 number of this hypergraph in the terminology of Henning and Yeo~\cite{HY}
 when $C$ is nonempty. This differs sharply from minimizing the number
 of translates in a cover~\cite{BJR}. For a prime $N>4h^2+1$, one can
@@ -27,10 +27,17 @@ vector rational reconstruction with a common denominator~\cite{BS}.
 The certificate here is measured in the original coordinates, so it
 may omit the chosen anchor. Our comparison of signed lifts also relates
 to the congruence lattices of Cilleruelo and Garaev~\cite[Lemmas 2--3]{CG}.
-The later geometric argument uses the classical cubic relation between
-area and vertex count for convex lattice polygons, for which see
-B\'ar\'any and Prodromou~\cite{BP}. We give a finite estimate in the
-box and separately account for nonvertices using minimality.
+
+\paragraph{Lattice polygons.}
+The cubic lower bound on area in terms of vertex count goes back to
+Andrews~\cite{Andrews}. B\'ar\'any and Tokushige~\cite[Theorem 1]{BT}
+prove convergence of the minimum area of a convex lattice $n$-gon
+divided by $n^3$. For the asymptotic problem in a fixed convex body
+see B\'ar\'any and Prodromou~\cite[Theorem 1.1]{BP}.
+We give a finite estimate uniform in the shape of the congruence
+lattice. It is important here to count all indices. A vertex bound
+alone misses the nonvertices, whose contribution we control by
+minimal infeasibility.
 
 \paragraph{Sparse integer solutions.}
 The prime product itself has a precise antecedent. Dubey and Liu
