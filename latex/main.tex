@@ -26,9 +26,10 @@ We recover a primitive integer vector from solutions on proper subsets
 and relate the threshold to the minimum support of integer solutions
 of a single equation.
 This also classifies minimal obstructions of size at least five and
-counts extremizers at the thresholds. A lattice argument extends the
+counts extremizers at $h=L_j$ for $j\ge4$. A lattice argument extends the
 formula to $j^3N>32h^2$. The exact bounds, the classification and the
-threshold count have been formalized in Lean.
+threshold count have been formalized in Lean. A verified finite search
+also determines $H(N,15)$ for every $N>30$ coprime to $15!$.
 \end{abstract}
 
 \section{The certificate problem}
@@ -93,7 +94,7 @@ gives $\log P_k\sim k\log k$. Bounding $\log(2h)$ between
 $\log P_j$ and $\log P_{j+1}$ yields the asymptotic by inversion.
 \end{proof}
 
-input{support}
+\input{support}
 
 \section{Rigidity and primitive representatives}\label{sec:fit}
 
@@ -173,6 +174,17 @@ $i$ such primes at most $d_i$, so $d_i\ge\ell_i$. It follows that
  h\ge M/d_1\ge d_2\cdots d_{m-1}\ge L_{m-1}.
 \]
 \end{proof}
+
+The proof also produces a row of the kind used in
+Corollary~\ref{cor:support} from any
+compatible obstruction of size $m\ge4$. Divide the absolute values
+other than the largest by their collective gcd $d_*$. The resulting
+entries are at most $h$ by the deletion bound. Each further omission
+leaves a common factor $d_i>1$ since $d_i$ and $d_*$ are coprime
+by primitivity. Thus all $m-1$ entries are indispensable.
+When $\gcd(h!,N)=1$, the upper estimate for this row also follows
+directly from~\cite[Theorem 1]{DL}, since the right hand side one
+already requires full support.
 
 \begin{lemma}[Construction]\label{lem:construct}
 Let $j\ge3$, $h\ge L_j$ and $D=L_{j-1}$. If $N>h+h^2/D$, there is
@@ -458,14 +470,21 @@ this cannot represent $y_0$ modulo $N$.
 \subsection{Finite enumeration}
 Table~\ref{tab:four} records a computation at $N=p^2$ and $h=p-1$.
 Scale one index to $1$ and take absolute least residues for the others.
-For each remaining unit $u$ store the set of $1\le a<p$ with $au\in B$.
-Intersections of these sets test all subfamilies containing $1$,
-because a multiplier fitting $1$ is represented up to sign in this
-range. For triples omitting $1$, test all units up to sign. Keep a
-quadruple exactly when every triple fits and the quadruple fails.
+For each unit $u$ form a bit vector indexed by all residues $a$,
+with bit $a$ set exactly when $a$ is a unit and $au\in B$.
+Given a checked inverse $d$ of $u$, the set bits are precisely
+$\pm di\bmod N$ for $1\le i\le h$ coprime to $N$.
+Enumerate $1<x<y<z\le N/2$. Keep a quadruple exactly when all four
+triple intersections are nonempty and the full intersection is empty.
+For instance, if adding $y$ leaves the intersection for $1,x$
+unchanged, adding $z$ cannot make $y$ indispensable. This permits
+early rejection. The highest set bit of each triple supplies its
+deletion multiplier.
 To count orbits, try each of the four indices as anchor, sort each
-result and keep the lexicographically least tuple. This avoids any
-assumption that the scaling action is free.
+result and keep the lexicographically least tuple. Indeed any scale
+taking a set to another anchored set sends some entry to $\pm1$.
+That entry determines the scale up to sign, so the four choices
+exhaust the anchored representatives even when some coincide.
 
 \begin{table}[ht]
 \centering
@@ -526,24 +545,46 @@ Complete & $(1, 33, 161, 201)$ & $(230, 21, 25, 26)$ \\
 
 \subsection{A nonmonotone boundary}
 
-For $h=15$ we enumerated every modulus $30<N\le225$ coprime to $15!$.
-The values at $N=103,107,113,127$ are respectively $4,5,4,5$.
-In particular the equality with the predicted value need not be
-monotone in the modulus. The last exception in this search is $127$.
-Theorem~\ref{thm:exact} excludes any larger exception above $225$.
-At $127$ the five entries $1,2,19,38,40$ have deletion multipliers
-$60,13,3,6,7$, and no common fit. The usual four-element construction
-also remains minimal here, so checking that construction alone would
-miss the failure of the upper bound.
+\begin{theorem}\label{thm:fifteen}
+For $N>30$ with $\gcd(N,15!)=1$,
+\[
+ H(N,15)=\begin{cases}
+ 0 & N=31,\\
+ 10 & N=37,\\
+ 8 & 41\le N\le47,\\
+ 6 & 53\le N\le59,\\
+ 5 & 61\le N\le101\text{ or }N\in\{107,109,127\},\\
+ 4 & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+At $31$ the interval contains every unit. Above $225$ apply
+Corollary~\ref{cor:full}. We give the finite proof for the remaining
+37 moduli by kernel computation (see the appendix).
 
-The enumeration anchors one index at one and extends increasing
-lists of unsigned units. For each multiplier record whether it fits
-the prefix or misses just one index, discarding it after two misses.
-Every index in the prefix must have a multiplier missing it alone,
-since a final deletion witness restricts to such a multiplier.
-Consequently the search can prune any prefix lacking such a witness
-and stop at the first infeasible prefix. There is no size cutoff
-in the modulus search.
+Scale an obstruction by a multiplier fitting one deletion.
+Taking unsigned representatives leaves a single entry $u$ with
+$15<u\le N/2$ and a subset of $\{1,\ldots,15\}$, since repeated
+unsigned entries would be redundant. For each $u$, branch on including
+or excluding each short entry. To prove an upper bound $m$ we need
+only consider branches capable of selecting at least $m$ short entries.
+Maintain the intersection of the selected bit vectors including $u$,
+and one intersection omitting each selected short entry. If an omission
+leaves the intersection unchanged, it will still do so after any further
+intersections. Discard this branch. Once the full intersection is empty,
+no strict extension is minimal, so it suffices to check the current size.
+The search verifies the stated upper bounds. For each lower bound a
+separate calculation checks an explicit set, ruling out all common
+multipliers and exhibiting a fit for each deletion.
+\end{proof}
+
+The values at $103,107,113,127$ are $4,5,4,5$, respectively.
+Thus equality with the eventual value is nonmonotone and $127$ is
+the last exception. There the five entries $1,2,19,38,40$ have
+deletion multipliers $60,13,3,6,7$. The usual four-element construction
+also remains minimal, so testing that construction alone would miss
+the failure of the upper bound.
 
 \section{Consequences and questions}
 
@@ -610,11 +651,20 @@ Declaration & Result \\
 \end{tabular}
 \end{center}
 
-Lean checks the five-element obstruction at $127$ in
-\texttt{critical\_127}. The upper bound there, the other modulus searches
-and the graph tables are Rust computations. The asymptotic, the separate
-Pick argument, the refined index product and the graph parity proof
-remain paper arguments.
+In the namespace \texttt{Search}, \texttt{none\_31} excludes every
+obstruction at $31$ and \texttt{radius\_fifteen} proves the remaining
+cases of Theorem~\ref{thm:fifteen}. The proofs use
+\texttt{upper\_sound} and explicit lower certificates.
+For Table~\ref{tab:four}, \texttt{mem\_triples} and
+\texttt{triples\_nodup} prove the anchored enumeration exact and
+duplicate-free. The eight census lemmas check the numerical outputs
+and inverse identities by kernel reduction. The lemma
+\texttt{examples29} checks Table~\ref{tab:graphs}, including the order
+of the multipliers. The identification of canonical tuples with orbits
+and the interpretation of the graph bins are paper arguments, as are
+graph parity, the asymptotic, the separate Pick argument and the
+refined index product.
+
 This working draft was prepared with AI assistance and awaits
 independent mathematical and bibliographic review.
 

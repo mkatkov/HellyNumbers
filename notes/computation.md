@@ -67,9 +67,19 @@ At 31 the interval contains every unit. The four-element construction
 $\{30,15,10,6\}$ becomes critical at 73 in this search and remains
 critical thereafter, including at 127 where a larger obstruction exists.
 [Lean](../HellyNumbers/Boundary.lean) verifies that $\{1,2,19,38,40\}$
-is critical at 127, so the predicted value four fails there. The upper
-bound five comes from enumeration. Together with the theorem above 225,
+is critical at 127, so the predicted value four fails there. The [formal search](../HellyNumbers/Search/Fifteen.lean) proves
+the upper bound five and the entire table. It normalizes by a deletion
+multiplier and branches on short entries. This differs from the Rust
+search, which anchors an entry at one. Together with the theorem above 225,
 this makes 127 the largest exceptional full-unit modulus for $h=15$.
+
+## Census verification
+
+[Lean](../HellyNumbers/Search/FourProof.lean) proves membership and
+uniqueness of anchored tuples. For each of the eight primes, the kernel
+evaluates the canonical filter and graph bins. The [review](review.md)
+explains the orbit interpretation. The table checks compare all six
+bins with Rust, and recover the anchored counts from stabilizers.
 
 ## Threshold checks
 

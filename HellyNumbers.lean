@@ -4,3 +4,14 @@ import HellyNumbers.Cubic
 import HellyNumbers.Count
 import HellyNumbers.Small
 import HellyNumbers.Boundary
+import HellyNumbers.Search.Fifteen
+import HellyNumbers.Search.FourProof
+import HellyNumbers.Search.Graphs
+import HellyNumbers.Search.Census7
+import HellyNumbers.Search.Census11
+import HellyNumbers.Search.Census13
+import HellyNumbers.Search.Census17
+import HellyNumbers.Search.Census19
+import HellyNumbers.Search.Census23
+import HellyNumbers.Search.Census29
+import HellyNumbers.Search.Census31

@@ -5,10 +5,10 @@ import HellyNumbers.Formula
 namespace HellyNumbers
 open Finset
 
-private def test (N h a : ℕ) (U : Finset ℕ) : Bool :=
+def test (N h a : ℕ) (U : Finset ℕ) : Bool :=
   decide (a.Coprime N ∧ ∀ u ∈ U, min (a * u % N) (N - a * u % N) ≤ h)
 
-private theorem fits_test {N h : ℕ} [NeZero N] {U : Finset ℕ} (big : 2 * h < N) :
+theorem fits_test {N h : ℕ} [NeZero N] {U : Finset ℕ} (big : 2 * h < N) :
     Fits N h U ↔ ∃ a : Fin N, test N h a U = true := by
   have spec (a : ℕ) : test N h a U = true ↔
       IsUnit (a : ZMod N) ∧ ∀ u ∈ U, ((a : ZMod N) * u).valMinAbs.natAbs ≤ h := by
@@ -26,6 +26,21 @@ private theorem fits_test {N h : ℕ} [NeZero N] {U : Finset ℕ} (big : 2 * h <
   rintro ⟨a,ok⟩
   obtain ⟨unit,s⟩ := (spec _).mp ok
   exact ⟨_,⟨_,unit,fun i _ => ZMod.coe_valMinAbs ((a.val : ZMod N) * (i : ZMod N))⟩,s⟩
+
+/-- Executable feasibility, using only natural arithmetic on residue classes. -/
+def fitsDecidable {N h : ℕ} [NeZero N] (big : 2 * h < N) (U : Finset ℕ) :
+    Decidable (Fits N h U) :=
+  decidable_of_iff _ (fits_test big).symm
+
+/-- A direct executable decision procedure for a proposed obstruction.
+Install locally to avoid ambiguity about the modulus bound. -/
+def criticalDecidable {N h : ℕ} [NeZero N] (big : 2 * h < N) (U : Finset ℕ) :
+    Decidable (Critical N h U) := by
+  letI : ∀ V, Decidable (Fits N h V) := fitsDecidable big
+  exact decidable_of_iff ((∀ i ∈ U, i.Coprime N) ∧ ¬ Fits N h U ∧
+    ∀ i ∈ U, Fits N h (U.erase i))
+    ⟨fun ⟨unit,bad,drop⟩ => ⟨fun i hi => (ZMod.isUnit_iff_coprime ..).mpr (unit i hi),
+       bad,drop⟩,fun c => ⟨fun i hi => (ZMod.isUnit_iff_coprime ..).mp (c.unit i hi),c.bad,c.drop⟩⟩
 
 theorem critical_127 : Critical 127 15 {1,2,19,38,40} := by
   constructor

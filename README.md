@@ -76,7 +76,10 @@ lake env lean Audit.lean
 | [Count](HellyNumbers/Count.lean) | Exact threshold enumeration with eligible primes |
 | [Cubic](HellyNumbers/Cubic.lean) | Cubic overlap bound and exact formula |
 | [Small](HellyNumbers/Small.lean) | Exact value three below the four-point threshold for sufficiently large moduli |
-| [Boundary](HellyNumbers/Boundary.lean) | Five-point obstruction at modulus 127 and radius 15 |
+| [Boundary](HellyNumbers/Boundary.lean) | Decidable fit and criticality predicates, with a five-point obstruction at 127 |
+| [Fifteen](HellyNumbers/Search/Fifteen.lean) | Complete radius-15 theorem for $N>30$ coprime to $15!$, including absence at 31 |
+| [FourProof](HellyNumbers/Search/FourProof.lean) | Exact anchored quadruple enumeration without duplicates |
+| [Graphs](HellyNumbers/Search/Graphs.lean) | Six graph witnesses at $29^2$ |
 | [Square](HellyNumbers/Square.lean) and [Examples](HellyNumbers/Examples.lean) | Independent divisor bound and exact square-modulus cases through 23 |
 
 The two square-modulus files use a separate namespace, `HellyNumbers.Square`, with canonical
@@ -85,7 +88,22 @@ three for 3, 5 and 7, and four for 11, 13, 17, 19 and 23.
 
 After fetching the Lean cache, run `scripts/check.sh` for the build, axiom
 audit, Rust tests, witness comparison and paper compilation. This requires
-Rust with Cargo, TeX Live and latexmk in addition to Lean.
+Python 3, Rust with Cargo, TeX Live and latexmk in addition to Lean.
+
+## Kernel verification
+
+For $2h<N$, use `fitsDecidable` or `criticalDecidable` on finite sets.
+For explicit lists, [certificate_iff](HellyNumbers/Search/Witness.lean)
+gives the full decision procedure. A short list of deletion witnesses
+suffices for `certificate_sound`. In both cases the checker excludes
+all possible common multipliers.
+
+[upper_sound](HellyNumbers/Search/Sound.lean) converts a successful
+bitmask search to a universal bound. The final exceptional modulus at
+radius 15 is 127, where the exact value is five. The search proofs use
+`decide +kernel`. Rust is an independent implementation and is never
+called by Lean. The [review](notes/review.md) records how the paper
+interprets the computed census and which arguments remain informal.
 
 ## Reproduce the finite search
 

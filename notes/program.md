@@ -5,7 +5,7 @@
 The four research workstreams are integrated. I would lead the paper
 with the modular certificate theorem and the cubic extension. The
 classification and count supply a second result with a different purpose,
-describing every extremal class at a threshold. The six determinant graph
+describing every extremal class at a threshold for $j\ge4$. The six determinant graph
 types are now realized. Classifying all incompatible quadruples within
 each type is still open.
 
@@ -56,12 +56,11 @@ The search has established relevant prior work, not priority.
 | Support interpretation and small-radius corollary | [Support](../HellyNumbers/Support.lean) and [Small](../HellyNumbers/Small.lean) | The small-radius bound is sufficient |
 | Classification and threshold counts | [Classification](../HellyNumbers/Classification.lean) and [Count](../HellyNumbers/Count.lean) | Four-element classification requires compatibility |
 | $j^3N>32h^2$ | [Cubic](../HellyNumbers/Cubic.lean) and [geometry guide](geometry-check.md) | The optimal constant is open |
-| Graph types and boundary | [Two enumerations](computation.md) and [formal counterexample](../HellyNumbers/Boundary.lean) | The exact upper bound at 127 uses exhaustive enumeration |
+| Graph types and boundary | [Two enumerations](computation.md) and [formal counterexample](../HellyNumbers/Boundary.lean) | [Kernel proof for all admissible moduli](../HellyNumbers/Search/Fifteen.lean) |
 
-The verified software revision is `c113a85`. Run `scripts/check.sh` from the
-current checkout to include the revised manuscript in the verification.
-
-The expanded axiom audit covers 25 declarations. The independent Rust
+Run `scripts/check.sh` to verify the current checkout. The
+[review](review.md) separates the formal results from the paper
+arguments. The expanded audit covers 43 declarations. The independent Rust
 checks include 247 four-element orbits and all 38 full-unit moduli
 between 30 and 225 at radius 15. At 127 the predicted four fails even
 though the original four-element construction remains critical.
