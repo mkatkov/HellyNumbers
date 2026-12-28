@@ -36,11 +36,17 @@ $\ell_1<\ell_2<\cdots$. If $\ell_2\ell_3\le h$, replace the test in
 the maximum by $\ell_2\cdots\ell_j\le h$. This statement and the
 sharp examples are verified in Lean. Lean also verifies the exact value $j+1$ when
 $j^3N>32h^2$ for $j\ge3$ with the same prime-product thresholds.
-It verifies the classification for $N>h^2$ at sizes at least five, the
-compatible four-element case, the threshold counts and the relationship
-to the sparsest integer solutions of a single equation. The prime-product bound in that setting has prior
+The [classification](HellyNumbers/Wide.lean) and threshold count cover
+compatible extremizers throughout this range. When $j\ge4$, they cover
+all extremizers if $N>h^2$ or $(j-1)^3N>32h^2$. For a fixed size $k+1$
+with $k\ge3$, the independent condition $NP_{k-2}>2h^2$ and $N>2h$
+suffices for the compatible classification.
+
+Lean also verifies the relationship to the sparsest integer solutions
+of a single equation. The prime-product bound in that setting has prior
 literature, as detailed in the reviews below.
 
+* [Response to the mathematical review](notes/revision.md)
 * [Manuscript source](latex/main.tex) and [build instructions](#build-the-paper)
 * [Group covers, transversals and Bohr sets](notes/literature-translates.md)
 * [Sparse integer solutions, reconstruction and lattice geometry](notes/literature-geometry.md)
@@ -74,6 +80,7 @@ lake env lean Audit.lean
 | [Support](HellyNumbers/Support.lean) | Bézout support and reduction from compatible families |
 | [Classification](HellyNumbers/Classification.lean) | Unique primitive representatives and converse |
 | [Count](HellyNumbers/Count.lean) | Exact threshold enumeration with eligible primes |
+| [Wide](HellyNumbers/Wide.lean) | Classification by divisibility, cubic threshold representatives and uniqueness of the direction on a deletion |
 | [Cubic](HellyNumbers/Cubic.lean) | Cubic overlap bound and exact formula |
 | [Small](HellyNumbers/Small.lean) | Exact value three below the four-point threshold for sufficiently large moduli |
 | [Boundary](HellyNumbers/Boundary.lean) | Decidable fit and criticality predicates, with a five-point obstruction at 127 |

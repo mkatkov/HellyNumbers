@@ -5,7 +5,7 @@
 The four research workstreams are integrated. I would lead the paper
 with the modular certificate theorem and the cubic extension. The
 classification and count supply a second result with a different purpose,
-describing every extremal class at a threshold for $j\ge4$. The six determinant graph
+describing compatible extremal classes at a threshold and all classes under the stronger overlap bound. The six determinant graph
 types are now realized. Classifying all incompatible quadruples within
 each type is still open.
 
@@ -60,7 +60,7 @@ The search has established relevant prior work, not priority.
 
 Run `scripts/check.sh` to verify the current checkout. The
 [review](review.md) separates the formal results from the paper
-arguments. The expanded audit covers 43 declarations. The independent Rust
+arguments. The expanded audit covers 53 declarations. The independent Rust
 checks include 247 four-element orbits and all 38 full-unit moduli
 between 30 and 225 at radius 15. At 127 the predicted four fails even
 though the original four-element construction remains critical.

@@ -95,7 +95,9 @@ Every prime in a product $L_k\le h$ is at most $h$, so the initial
 eligible primes through this threshold are the ordinary primes.
 The same holds for $P_k/2\le h$ with $k\ge2$. The prime number theorem
 gives $\log P_k\sim k\log k$. Bounding $\log(2h)$ between
-$\log P_j$ and $\log P_{j+1}$ yields the asymptotic by inversion.
+$\log P_j$ and $\log P_{j+1}$ gives $\log(2h)\sim j\log j$ since the
+two bounds have ratio tending to one. Thus $\log\log(2h)\sim\log j$,
+giving the asymptotic.
 \end{proof}
 
 \input{support}
@@ -569,7 +571,8 @@ For $N>30$ with $\gcd(N,15!)=1$,
 \begin{proof}
 At $31$ the interval contains every unit. Above $225$ apply
 Corollary~\ref{cor:full}. We give the finite proof for the remaining
-37 moduli by kernel computation (see the appendix).
+37 moduli by kernel computation (see the appendix). Each is prime,
+since a composite coprime to $15!$ is at least $17^2$.
 
 Scale an obstruction by a multiplier fitting one deletion.
 Taking unsigned representatives leaves a single entry $u$ with
@@ -692,22 +695,26 @@ refined index product.
 This working draft was prepared with AI assistance and revised after
 a mathematical and bibliographic review.
 
+The software snapshot for these results is Git commit
+\begin{center}
+\texttt{f4ab4b624f0dcd453065bf6db93d4d0909dd5ad4}.
+\end{center}
 The files \texttt{lean-toolchain} and \texttt{lake-manifest.json}
 specify the toolchain and dependencies. Run the following commands
 from the repository root.
 \begin{verbatim}
 lake exe cache get
-lake build
-lake env lean Audit.lean
+scripts/check.sh
 \end{verbatim}
-The audit prints axiom dependencies of the selected declarations.
+The script builds the proofs in stages, prints axiom dependencies
+for 53 declarations, runs the Rust and Python checks and compiles
+the manuscript with \texttt{latexmk}.
 To reproduce Table~\ref{tab:four} with Rust and Cargo, run
 \begin{verbatim}
 cargo run --release --locked --manifest-path experiments/Cargo.toml \
   --example four
 \end{verbatim}
 The example \texttt{oracle} reproduces the graph and modulus searches.
-The script \texttt{scripts/check.sh} runs the build, audit, regression
-tests, witness comparison and manuscript compilation.
+
 \input{references}
 \end{document}

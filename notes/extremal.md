@@ -121,5 +121,14 @@ are orbits, grouped by the number of nonzero determinants.
 These are computational checks on unit residues. In particular,
 searching only the primitive vectors would miss most four-element
 classes at 17 and 19. A parametrization of the incompatible cases
-remains open. The cubic range in [the lattice extension](cubic.md)
-does not by itself extend the uniqueness argument here.
+remains open.
+
+## Beyond the square range
+
+The [divisibility argument](../latex/divisibility.tex) proves the
+compatible classification for size $k+1$ when $k\ge3$, $N>2h$ and
+$NP_{k-2}>2h^2$. At size $j+1$ the cubic hypothesis suffices because
+$16P_{j-2}\ge j^3$. Two fits on the same deletion are proportional.
+Two different deletions overlap in only $j-1$ indices, so the analogous
+argument needs the stronger $(j-1)^3N>32h^2$ and $j\ge4$. See the
+[formal statements](../HellyNumbers/Wide.lean).

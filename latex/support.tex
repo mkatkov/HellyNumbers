@@ -8,12 +8,14 @@ $j^3N>32h^2$, then $H(N,h)=1+S_N(h)$.
 \begin{proof}
 Choose a smallest subrow of gcd one, of size $s$. By B\'ezout this
 size is the minimum support. For $s\ge2$, each omission leaves a gcd
-divisible by some prime $q_i$. These primes are distinct and coprime
+divisible by some prime $q_i$. The omitted entry escapes $q_i$, since the whole subrow
+has gcd one. A repeated witness prime would divide every entry.
+Thus the primes are distinct and coprime
 to $N$, and $b_i$ is divisible by all of them except $q_i$.
 The entry corresponding to the least prime is therefore at least
 $\ell_2\cdots\ell_s$. Thus $s\le j$, trivially also for $s=1$.
 Conversely, with $P=\ell_1\cdots\ell_j$, the row $(P/\ell_i)_{i=1}^j$
 has gcd one and requires every entry modulo its omitted prime.
 Its largest entry is $L_j\le h$. Hence $S_N(h)=j$, proving the claim
-by the stated theorems.
+by Theorems~\ref{thm:exact} and~\ref{thm:cubic} in their respective ranges.
 \end{proof}
