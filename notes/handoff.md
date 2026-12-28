@@ -2,7 +2,7 @@
 
 Start with the [assessment and execution record](program.md). The original
 four workstreams are integrated. Run `scripts/check.sh` after fetching
-the Mathlib cache. It checks the library, 53 axiom reports, the Rust
+the Mathlib cache. It checks the library, 65 axiom reports, the Rust
 tests, the saved witness file, [table transcription](../scripts/check_tables.py) and the LaTeX build.
 
 See the [internal proof review](review.md) for scope and unresolved checks.

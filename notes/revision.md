@@ -1,8 +1,7 @@
 # Response to the mathematical review
 
 The initial review covered a working tree based on b2a58c5. Commit
-d27870c records the search library and regression checks. The complete
-proof snapshot cited in the paper is
+d27870c records the search library and regression checks. The initial revision used proof snapshot
 **f4ab4b624f0dcd453065bf6db93d4d0909dd5ad4**.
 The subsequent editorial revision adds that reference, bibliography
 details and two illustrative examples.
@@ -27,7 +26,7 @@ establishing minimality, which is essential for the converse.
 | Common divisor with a primorial bound | PrimitiveLift.privateProduct |
 | Vanishing of the two-coordinate determinant | privateMinor |
 | Proportionality and realization | PrimitiveLift.proportional_wide, PrimitiveLift.critical_wide |
-| Compatible classification at $NP_{k-2}>2h^2$ | classification_wide |
+| Compatible classification at $NP_{k-2}\ge 2h^2$ | classification_wide |
 | Passage to $j^3N>32h^2$ | cube_product, classification_cubic |
 | Representatives at $h=L_j$ | threshold_classification_cubic, threshold_count |
 | One deletion, two fits | Critical.deletion_cubic |
@@ -50,7 +49,7 @@ zero convention, threshold count at three and graph encoding are explicit.
 
 ## Verification
 
-The [check script](../scripts/check.sh) audits 53 declarations, compares
+The [check script](../scripts/check.sh) audits the selected declarations, compares
 the Rust oracle with its saved witnesses and runs the transcription checks.
 The [table tests](../scripts/check_tables.py) now parse the printed radius
 formula, including its exceptions and fallback, and match graph names
@@ -68,3 +67,34 @@ was reused. All 53 audit entries passed, five Rust tests and three Python
 tests passed, the witness comparison was exact and the paper compiled.
 The declaration audit checks the standard Lean axioms and also accepts
 declarations using no axioms.
+
+
+## Second review of af3e29a
+
+The [new theorem](../latex/low.tex) completes every radius under
+$N>h^2+(h-1)^2$. The [formal proof](../HellyNumbers/Low.lean) passes
+from signed residues to the quotient of the unit group by sign. Below
+the second eligible prime the interval consists of consecutive powers.
+The [cyclic argument](../HellyNumbers/Arc.lean) uses an anchor and
+two extreme displacements. At the exact boundary $r=3d$ all three
+points can still be needed. Below the first eligible prime, absence of
+obstructions is a separate theorem because the formal Helly number
+requires an attaining witness.
+
+The second review also observed that $W_i<M$ in the divisibility
+argument. The paper and Lean now include equality in $NP_{k-2}\ge2h^2$.
+The certificate algorithm tests one candidate from each opposite pair,
+so for $N>2$ it starts with at most $1+|B|/2$ coordinates. Sharpness
+of the certificate size does not settle the optimal modulus scale.
+
+The literature section credits Deschamps and Grekos through the explicit
+attribution in Deschamps and Farhi, and compares the square-grid problem
+of Acketa and Žunić with the varying-lattice estimate. The draft
+identifies internal review and AI assistance. Journal peer review and
+a public archival deposit remain separate steps.
+
+The audit now covers 65 declarations. The [direct enumeration](../scripts/check_small.py)
+tests all 935 admissible low-radius cases through modulus 250 and a
+further case at $(N,h)=(315,8)$. The tests compare the formula to
+intersections of modular multiplier sets without assuming an upper
+bound on the obstruction size.

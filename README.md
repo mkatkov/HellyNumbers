@@ -39,12 +39,30 @@ $j^3N>32h^2$ for $j\ge3$ with the same prime-product thresholds.
 The [classification](HellyNumbers/Wide.lean) and threshold count cover
 compatible extremizers throughout this range. When $j\ge4$, they cover
 all extremizers if $N>h^2$ or $(j-1)^3N>32h^2$. For a fixed size $k+1$
-with $k\ge3$, the independent condition $NP_{k-2}>2h^2$ and $N>2h$
+with $k\ge3$, the independent condition $NP_{k-2}\ge 2h^2$ and $N>2h$
 suffices for the compatible classification.
 
 Lean also verifies the relationship to the sparsest integer solutions
 of a single equation. The prime-product bound in that setting has prior
 literature, as detailed in the reviews below.
+
+## All radii for large moduli
+
+For $N>h^2+(h-1)^2$ and $h\ge1$, the following cases give an exact answer.
+Write $q=\ell_1$ and $K=(\mathbb Z/N\mathbb Z)^\times/\{\pm1\}$.
+
+| Radius | Helly number |
+|---|---|
+| $h<q$ | Zero for trivial $K$, otherwise two |
+| $q\le h<\ell_2$ | Let $d=\lfloor\log_q h\rfloor$ and $r$ be the order of $q$ in $K$. The answer is three if $2d<r\le3d$ and two if $r>3d$ |
+| $\ell_2\le h<\ell_2\ell_3$ | Three |
+| $h\ge\ell_2\ell_3$ | The product formula above |
+
+The order always exceeds $2d$ in the second row. For example, at radius
+two the answers at moduli seven and eleven are three and two respectively.
+The [cyclic interval proof](latex/low.tex) explains the change.
+
+## Further reading
 
 * [Response to the mathematical review](notes/revision.md)
 * [Manuscript source](latex/main.tex) and [build instructions](#build-the-paper)
@@ -82,7 +100,9 @@ lake env lean Audit.lean
 | [Count](HellyNumbers/Count.lean) | Exact threshold enumeration with eligible primes |
 | [Wide](HellyNumbers/Wide.lean) | Classification by divisibility, cubic threshold representatives and uniqueness of the direction on a deletion |
 | [Cubic](HellyNumbers/Cubic.lean) | Cubic overlap bound and exact formula |
-| [Small](HellyNumbers/Small.lean) | Exact value three below the four-point threshold for sufficiently large moduli |
+| [Small](HellyNumbers/Small.lean) | Exact value three from the second eligible prime to the four-point threshold under the determinant bound |
+| [Low](HellyNumbers/Low.lean) | Exact values below the second eligible prime, including absence in the trivial quotient |
+| [ArcGroup](HellyNumbers/ArcGroup.lean) | Local certificates for containment in a translate of consecutive powers |
 | [Boundary](HellyNumbers/Boundary.lean) | Decidable fit and criticality predicates, with a five-point obstruction at 127 |
 | [Fifteen](HellyNumbers/Search/Fifteen.lean) | Complete radius-15 theorem for $N>30$ coprime to $15!$, including absence at 31 |
 | [FourProof](HellyNumbers/Search/FourProof.lean) | Exact anchored quadruple enumeration without duplicates |

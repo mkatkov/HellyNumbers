@@ -53,3 +53,15 @@ open HellyNumbers
 #print axioms classification_all_cubic
 #print axioms threshold_classification_cubic
 #print axioms Critical.deletion_cubic
+#print axioms arc_local
+#print axioms arc_three
+#print axioms arc_two
+#print axioms group_arc
+#print axioms group_local
+#print axioms power_lower
+#print axioms single_prime_iff
+#print axioms unsigned_order
+#print axioms fits_progression
+#print axioms low_formula
+#print axioms below_first_none
+#print axioms below_first_two

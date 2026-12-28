@@ -53,14 +53,14 @@ The search has established relevant prior work, not priority.
 |---|---|---|
 | Exact value for $N>h^2$, $h\ge\ell_2\ell_3$ | Lean, including translates and sharpness | Keep the hypotheses visible in every statement |
 | Specified prime squares through 23 | Separate Lean proofs | Avoid extrapolating the small cases |
-| Support interpretation and small-radius corollary | [Support](../HellyNumbers/Support.lean) and [Small](../HellyNumbers/Small.lean) | The small-radius bound is sufficient |
+| Support interpretation and small-radius corollary | [Support](../HellyNumbers/Support.lean), [Small](../HellyNumbers/Small.lean) and [Low](../HellyNumbers/Low.lean) | The small-radius bound is sufficient |
 | Classification and threshold counts | [Classification](../HellyNumbers/Classification.lean) and [Count](../HellyNumbers/Count.lean) | Four-element classification requires compatibility |
 | $j^3N>32h^2$ | [Cubic](../HellyNumbers/Cubic.lean) and [geometry guide](geometry-check.md) | The optimal constant is open |
 | Graph types and boundary | [Two enumerations](computation.md) and [formal counterexample](../HellyNumbers/Boundary.lean) | [Kernel proof for all admissible moduli](../HellyNumbers/Search/Fifteen.lean) |
 
 Run `scripts/check.sh` to verify the current checkout. The
 [review](review.md) separates the formal results from the paper
-arguments. The expanded audit covers 53 declarations. The independent Rust
+arguments. The expanded audit covers 65 declarations. The independent Rust
 checks include 247 four-element orbits and all 38 full-unit moduli
 between 30 and 225 at radius 15. At 127 the predicted four fails even
 though the original four-element construction remains critical.

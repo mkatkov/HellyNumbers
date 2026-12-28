@@ -19,21 +19,22 @@ variable {N h j : ℕ} {U : Finset ℕ} {x y : ℕ → ℤ}
 namespace PrimitiveLift
 
 theorem proportional_wide (p : PrimitiveLift N h U x) (one : 1 < N) (many : 4 ≤ U.card)
-    (big : 2 * h ^ 2 < N * firstProduct (U.card - 3)) (v : Scalable N h U y) :
+    (big : 2 * h ^ 2 ≤ N * firstProduct (U.card - 3)) (v : Scalable N h U y) :
     ∀ i ∈ U, ∀ j ∈ U, x i * y j = y i * x j := by
   obtain ⟨s,hs,mx⟩ := exists_max_image U (fun l => (x l).natAbs) (card_pos.mp (by omega))
   have ratio (i) (hi : i ∈ U) : x s * y i = x i * y s := by
     by_cases ne : i = s
     · rw [ne]
-    obtain ⟨Q,pos,ds,di,size⟩ := p.privateProduct one many hs mx hi ne
+    obtain ⟨Q,_,ds,di,size⟩ := p.privateProduct one many hs mx hi ne
     obtain ⟨k,hk,avoid⟩ := exists_mem_notMem_of_card_lt_card
       (show ({s,i} : Finset ℕ).card < U.card from lt_of_le_of_lt card_le_two (by omega))
     simp only [mem_insert,mem_singleton,not_or] at avoid
     have sk := mem_erase.mpr ⟨Ne.symm avoid.1,hs⟩
     have ik := mem_erase.mpr ⟨Ne.symm avoid.2,hi⟩
     obtain ⟨d,w,_,rep,b,e⟩ := v k hk
-    have eq := privateMinor (p.rep.restrict (erase_subset ..)) rep b sk ik (mx i hi)
-      (p.rep.unit p.unit hs) pos ds di size big
+    have eq := privateMinor (p.rep.restrict (erase_subset ..)) rep b sk ik
+      (lt_of_le_of_ne (mx i hi) (fun eq => ne (p.inj hi hs eq)))
+      (p.rep.unit p.unit hs) ds di size big
     rw [e _ ik,e _ sk]
     linear_combination d * eq
   intro i hi l hl
@@ -41,7 +42,7 @@ theorem proportional_wide (p : PrimitiveLift N h U x) (one : 1 < N) (many : 4 �
   linear_combination x i * ratio l hl - x l * ratio i hi
 
 theorem unique_wide (p : PrimitiveLift N h U x) (q : PrimitiveLift N h U y)
-    (one : 1 < N) (many : 4 ≤ U.card) (big : 2 * h ^ 2 < N * firstProduct (U.card - 3))
+    (one : 1 < N) (many : 4 ≤ U.card) (big : 2 * h ^ 2 ≤ N * firstProduct (U.card - 3))
     {i : ℕ} (hi : i ∈ U) :
     (x i).natAbs = (y i).natAbs := by
   have eq := p.abs_eq_gcd_mul (p.proportional_wide one many big (q.scalable one many)) hi
@@ -49,7 +50,7 @@ theorem unique_wide (p : PrimitiveLift N h U x) (q : PrimitiveLift N h U y)
   exact eq.symm
 
 theorem critical_wide (p : PrimitiveLift N h U x) (one : 1 < N) (many : 4 ≤ U.card)
-    (big : 2 * h ^ 2 < N * firstProduct (U.card - 3)) : Critical N h U := by
+    (big : 2 * h ^ 2 ≤ N * firstProduct (U.card - 3)) : Critical N h U := by
   refine ⟨p.unit, ?_, ?_⟩
   · rintro ⟨y,r,b⟩
     have s : Scalable N h U y := by
@@ -68,7 +69,7 @@ theorem critical_wide (p : PrimitiveLift N h U x) (one : 1 < N) (many : 4 ≤ U.
   exact ⟨w,r,b⟩
 
 end PrimitiveLift
-theorem classification_wide (one : 1 < N) (big : 2 * h ^ 2 < N * firstProduct (U.card - 3))
+theorem classification_wide (one : 1 < N) (big : 2 * h ^ 2 ≤ N * firstProduct (U.card - 3))
     (many : 4 ≤ U.card) :
     Critical N h U ∧ Compatible N h U ↔
     ∃! W, PrimitiveSet N h W ∧ SignedReindex N U W := by

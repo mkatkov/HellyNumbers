@@ -30,7 +30,9 @@ area estimate for the vertices. We classify compatible extremizers
 and count their classes at $h=L_j$. For $N>h^2$ this includes every
 extremizer of size at least five. Four-point extremizers may be
 incompatible. Lean verifies the exact bounds, the arithmetic
-classification and the representative count. A verified search also
+classification and the representative count. For $N>h^2+(h-1)^2$
+we determine the answer for every positive radius, using a cyclic
+interval problem below $\ell_2$. A verified search also
 determines the answer at radius $15$ for all $N>30$ coprime to $15!$.
 \end{abstract}
 
@@ -40,6 +42,10 @@ Consider a modular vector whose coordinates have a common unknown unit
 scale. One may ask whether a choice of scale makes every coordinate small.
 For instance, modulo $289$ the four coordinates $30,15,10,6$ cannot
 simultaneously have absolute value at most $16$ after rescaling.
+Indeed the first signed representative would be congruent to
+$2$, $3$ and $5$ times the next three representatives, respectively.
+Each difference has magnitude at most $6\cdot16<289$, forcing
+a nonzero multiple of $30$ in $[-16,16]$.
 Yet removing the first coordinate leaves three small integers, and
 removing any of the others allows division by $2$, $3$ or $5$, respectively.
 We ask how large such a minimal certificate of infeasibility can be.
@@ -62,6 +68,15 @@ zero if none exists. Taking complements shows that
 $H$ is the maximum size of an irredundant cover of $G$ by translates of
 $G\setminus B$, again with value zero if there is no cover. In particular the question concerns the largest possible
 minimal cover, even when a smaller cover exists.
+
+The sharpness assertion concerns the size of the certificate.
+The sufficient bound on $N$ need not be optimal. In the case
+$\gcd(h!,N)=1$, the cubic estimate lowers the sufficient modulus scale
+by a factor of order $(\log h/\log\log h)^3$ as $h$ grows
+(Corollary~\ref{cor:full} and Theorem~\ref{thm:cubic}).
+The finite exceptions at radius $15$ in Theorem~\ref{thm:fifteen}
+do not give a lower bound of this order. Theorem~\ref{thm:low}
+completes the small radii for $N>h^2+(h-1)^2$.
 
 \input{literature}
 
@@ -597,11 +612,13 @@ deletion multipliers $60,13,3,6,7$. The usual four-element construction
 also remains minimal, so testing that construction alone would miss
 the failure of the upper bound.
 
+\input{low}
+
 \section{Consequences and questions}
 
 For simultaneous modular approximation the formula gives a local
 criterion. Under either Theorem~\ref{thm:exact} with $h\ge L_3$ or
-Theorem~\ref{thm:cubic}, a vector has a unit multiple in the signed box
+Theorem~\ref{thm:cubic}, a vector of units has a unit multiple in the signed box
 if each restriction to at most $j+1$ coordinates has such a multiple.
 The multiplier may vary between restrictions. Equivalently, any cover
 of $G$ by translates of $G\setminus B$ contains a subcover of size at
@@ -609,9 +626,10 @@ most $j+1$, with equality required for some covers.
 
 There is also a direct method for finding a certificate. Given a
 non-fitting family, retain an anchor $u$. Its possible multipliers
-are $b/u$ for $b\in B$. For each such multiplier retain one coordinate
-that it fails. This produces a non-fitting family of size at most
-$1+|B|$, including the anchor. Delete redundant coordinates in any
+are $b/u$ for $b\in B$. Opposite multipliers fail on the same
+coordinates. For $N>2$ the signs are distinct, so retaining one failed
+coordinate per opposite pair gives a non-fitting family of size at most
+$1+|B|/2$, including the anchor. At $N=2$ every family fits. Delete redundant coordinates in any
 order, testing feasibility by enumerating multipliers at a remaining
 coordinate. A deletion once found necessary stays necessary as the
 family shrinks, by monotonicity of feasibility. The final obstruction
@@ -644,8 +662,9 @@ an ordered chain from its exposed points. The declaration
 range. In the wider range combine \texttt{support\_formula} and
 \texttt{cubic\_formula}.
 
-The classification argument in Proposition~\ref{prop:wide} was
-suggested in a referee report. In the formal proof the divisor can be
+The divisibility argument in Proposition~\ref{prop:wide} and the cyclic
+interval argument in Theorem~\ref{thm:low} came from internal review
+reports. These reports are separate from journal peer review. In the formal proof the divisor can be
 smaller than $Q_i$. It suffices to retain one full deletion gcd and one
 prime from each remaining factor. The declaration
 \texttt{classification\_wide} uses the product condition directly.
@@ -692,13 +711,17 @@ and the interpretation of the graph bins are paper arguments, as are
 graph parity, the asymptotic, the separate Pick argument and the
 refined index product.
 
-This working draft was prepared with AI assistance and revised after
-a mathematical and bibliographic review.
+For Theorem~\ref{thm:low}, \texttt{fits\_progression} converts a fit
+to containment in a translate of consecutive powers in the unit group
+modulo sign. The declarations \texttt{arc\_local} and
+\texttt{group\_local} give the local bound. The theorem
+\texttt{low\_formula} includes the order inequality and both sharp
+values when $q\le h$. Below $q$, \texttt{below\_first\_none} excludes
+obstructions for the trivial quotient and \texttt{below\_first\_two}
+gives the value two otherwise.
 
-The software snapshot for these results is Git commit
-\begin{center}
-\texttt{f4ab4b624f0dcd453065bf6db93d4d0909dd5ad4}.
-\end{center}
+This working draft and the internal review process used AI assistance.
+
 The files \texttt{lean-toolchain} and \texttt{lake-manifest.json}
 specify the toolchain and dependencies. Run the following commands
 from the repository root.
@@ -707,7 +730,7 @@ lake exe cache get
 scripts/check.sh
 \end{verbatim}
 The script builds the proofs in stages, prints axiom dependencies
-for 53 declarations, runs the Rust and Python checks and compiles
+for 65 declarations, runs the Rust and Python checks and compiles
 the manuscript with \texttt{latexmk}.
 To reproduce Table~\ref{tab:four} with Rust and Cargo, run
 \begin{verbatim}

@@ -1,0 +1,57 @@
+\subsection{Radii below the second eligible prime}
+
+We now allow every $h\ge1$, including $h=1$ and $2$, and impose
+$N>h^2+(h-1)^2$. Theorem~\ref{thm:exact} gives the exact value for
+$h\ge L_3$, and Corollary~\ref{cor:small} covers $\ell_2\le h<L_3$.
+The remaining cases depend on the order of a unit up to sign.
+
+\begin{theorem}\label{thm:low}
+Suppose $1\le h<\ell_2$ and $N>h^2+(h-1)^2$.
+Put $K=G/\{\pm1\}$ and $q=\ell_1$.
+If $h<q$, then $H(N,h)=0$ for trivial $K$ and $H(N,h)=2$ otherwise.
+If $q\le h$, put $d=\lfloor\log_q h\rfloor$ and let $r$ be the
+order of the image of $q$ in $K$. Then $r>2d$ and
+\[
+ H(N,h)=
+ \begin{cases}
+ 3 & 2d<r\le3d,\\
+ 2 & r>3d.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $B=-B$, a family fits exactly when its image in $K$ lies
+in a translate of the image of $B$. Every positive integer at most
+$h$ coprime to $N$ is a power of $q$, including $q^0=1$, since no
+other eligible prime can divide it. If $h<q$ the image of $B$ is
+a singleton. Thus every family fits for trivial $K$ (in particular
+at $N=2$, $h=1$), and otherwise a pair of distinct classes is a
+minimal obstruction and every failure contains such a pair.
+
+Suppose $q\le h$. For $1\le t\le2d$ we have
+$1<q^t\le h^2<N-1$ since $h\ge2$. Hence $q^t$ cannot equal
+$\pm1$ modulo $N$, proving $r>2d$. Write $\bar q$ for the image
+of $q$. In each coset $c\langle\bar q\rangle$ identify $c\bar q^t$
+with $t\in\Z/r\Z$. The translates of the image of $B$ in this coset
+are exactly the cyclic intervals of $d+1$ consecutive positions.
+Different cosets give a failing pair. Within a coset a pair fits
+exactly when its circular distance is at most $d$.
+
+Consider a nonempty family in which every pair fits. Translate one
+position to zero. Each position now lifts uniquely to $[-d,d]$.
+Write the extreme lifts as $-a,b$ with $a,b\ge0$. Every cyclic
+interval of $d+1$ positions containing zero lifts to an integer
+interval $[t,t+d]$ with $-d\le t\le0$. Thus the family fits if and
+only if $a+b\le d$. If $a+b>d$, the three positions $-a,0,b$ already
+fail, and the extreme pair can fit only if $r-a-b\le d$. In particular
+$r\le3d$.
+
+For $2d<r\le3d$ the positions $-d,0,d$ give a minimal failing triple,
+since $r-2d\le d$. For $r>3d$ the positions $0,d+1$ form a failing
+pair, since both gaps exceed $d$. These examples attain the upper
+bounds just proved.
+\end{proof}
+
+For example, at $h=2$ the order of $2$ up to sign is three modulo
+$7$ and five modulo $11$. Thus $H(7,2)=3$ and $H(11,2)=2$.

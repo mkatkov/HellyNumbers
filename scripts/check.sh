@@ -24,12 +24,13 @@ cargo run --release --locked --manifest-path "$manifest" --example four
 cargo run --release --locked --manifest-path "$manifest" --example oracle >"$tmp/oracle"
 diff -u experiments/results/oracle.txt "$tmp/oracle"
 python3 scripts/check_tables.py
+python3 scripts/check_small.py
 
 (cd latex && latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex)
 if grep -E 'undefined references|Citation .* undefined|Overfull' latex/main.log; then
     exit 1
 fi
-for label in cor:support prop:wide cor:cubicclasses thm:fifteen; do
+for label in cor:support prop:wide cor:cubicclasses thm:fifteen thm:low; do
     if ! grep -Fq "\newlabel{$label}" latex/main.aux; then
         echo "Missing label $label in compiled manuscript." >&2
         exit 1

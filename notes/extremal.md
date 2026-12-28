@@ -127,7 +127,7 @@ remains open.
 
 The [divisibility argument](../latex/divisibility.tex) proves the
 compatible classification for size $k+1$ when $k\ge3$, $N>2h$ and
-$NP_{k-2}>2h^2$. At size $j+1$ the cubic hypothesis suffices because
+$NP_{k-2}\ge 2h^2$. At size $j+1$ the cubic hypothesis suffices because
 $16P_{j-2}\ge j^3$. Two fits on the same deletion are proportional.
 Two different deletions overlap in only $j-1$ indices, so the analogous
 argument needs the stronger $(j-1)^3N>32h^2$ and $j\ge4$. See the

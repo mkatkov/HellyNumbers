@@ -12,10 +12,10 @@ namespace HellyNumbers
 
 theorem privateMinor {N h : ℕ} {S : Finset ℕ} {x y : ℕ → ℤ} {s i Q P : ℕ}
     (a : Represents N S x) (b : Represents N S y) (small : Small h S y)
-    (hs : s ∈ S) (hi : i ∈ S) (mx : (x i).natAbs ≤ (x s).natAbs)
-    (unit : IsUnit (x s : ZMod N)) (pos : 0 < Q)
+    (hs : s ∈ S) (hi : i ∈ S) (mx : (x i).natAbs < (x s).natAbs)
+    (unit : IsUnit (x s : ZMod N))
     (ds : Q ∣ (x s).natAbs) (di : Q ∣ (x i).natAbs)
-    (size : (x s).natAbs * P ≤ h * Q) (big : 2 * h ^ 2 < N * P) :
+    (size : (x s).natAbs * P ≤ h * Q) (big : 2 * h ^ 2 ≤ N * P) :
     x s * y i = x i * y s := by
   have qs : (Q : ℤ) ∣ x s := Int.natAbs_dvd_natAbs.mp (by simpa using ds)
   have qi : (Q : ℤ) ∣ x i := Int.natAbs_dvd_natAbs.mp (by simpa using di)
@@ -35,20 +35,29 @@ theorem privateMinor {N h : ℕ} {S : Finset ℕ} {x y : ℕ → ℤ} {s i Q P :
   have both : Q * N ∣ D.natAbs := cop.mul_dvd_of_dvd_of_dvd
     (by simpa using Int.natAbs_dvd_natAbs.mpr dq)
     (by simpa using Int.natAbs_dvd_natAbs.mpr dn)
-  have bound : D.natAbs ≤ 2 * ((x s).natAbs * h) := by
+  by_cases zero : h = 0
+  · have si : y i = 0 := by have := small i hi; omega
+    have ss : y s = 0 := by have := small s hs; omega
+    simp [si,ss]
+  have hp : 0 < h := Nat.pos_of_ne_zero zero
+  have pp : 0 < P := Nat.pos_of_ne_zero (by
+    intro e
+    rw [e,mul_zero] at big
+    exact (by positivity : 0 < 2 * h ^ 2).not_ge big)
+  have bound : D.natAbs < 2 * ((x s).natAbs * h) := by
     have tri := abs_sub (x s * y i) (x i * y s)
     simp only [Int.abs_eq_natAbs,Int.natAbs_mul] at tri
     rw [two_mul]
-    refine le_trans ?_ (Nat.add_le_add (Nat.mul_le_mul le_rfl (small i hi))
-      (Nat.mul_le_mul mx (small s hs)))
+    refine lt_of_le_of_lt ?_ (add_lt_add_of_le_of_lt (Nat.mul_le_mul_left _ (small i hi))
+      ((Nat.mul_le_mul_left _ (small s hs)).trans_lt (Nat.mul_lt_mul_of_pos_right mx hp)))
     unfold D
     exact_mod_cast tri
   by_contra ne
   have lo := Nat.le_of_dvd (Int.natAbs_pos.mpr (sub_ne_zero.mpr ne)) both
-  apply (Nat.mul_lt_mul_of_pos_left big pos).not_ge
+  apply (Nat.mul_le_mul_left Q big).not_gt
   calc
     Q * (N * P) = Q * N * P := by ring
-    _ ≤ 2 * ((x s).natAbs * h) * P := Nat.mul_le_mul_right _ (lo.trans bound)
+    _ < 2 * ((x s).natAbs * h) * P := Nat.mul_lt_mul_of_pos_right (lo.trans_lt bound) pp
     _ = 2 * h * ((x s).natAbs * P) := by ring
     _ ≤ 2 * h * (h * Q) := Nat.mul_le_mul_left _ size
     _ = Q * (2 * h ^ 2) := by ring
