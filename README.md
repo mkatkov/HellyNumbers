@@ -34,10 +34,11 @@ and $N=19^2,h=18$, the four indices $30,15,10,6$ attain the bound.
 For arbitrary $N>h^2$, list the primes coprime to $N$ as
 $\ell_1<\ell_2<\cdots$. If $\ell_2\ell_3\le h$, replace the test in
 the maximum by $\ell_2\cdots\ell_j\le h$. This statement and the
-sharp examples are verified in Lean. The paper arguments give sufficient conditions
-$jN>4h^2$ and $j^3N>32h^2$ beyond the formalized result.
-The draft also relates the answer to the sparsest integer solutions of
-a single equation. The prime-product bound in that setting has prior
+sharp examples are verified in Lean. Lean also verifies the exact value $j+1$ when
+$j^3N>32h^2$ for $j\ge3$ with the same prime-product thresholds.
+It verifies the classification for $N>h^2$ at sizes at least five, the
+compatible four-element case, the threshold counts and the relationship
+to the sparsest integer solutions of a single equation. The prime-product bound in that setting has prior
 literature, as detailed in the reviews below.
 
 * [Manuscript source](latex/main.tex) and [build instructions](#build-the-paper)
@@ -46,7 +47,8 @@ literature, as detailed in the reviews below.
 * [Proof and examples](notes/theorem.md)
 * [Extension using lattice area](notes/lattice.md)
 * [Related work, open problems and publication considerations](notes/references.md)
-* [Cubic range on paper](notes/cubic.md) and [classification on paper](notes/extremal.md)
+* [Cubic range](notes/cubic.md), [formal geometry](notes/geometry-check.md) and [classification](notes/extremal.md)
+* [Boundary search, determinant graphs and witnesses](notes/computation.md)
 * [Assessment and parallel research program](notes/program.md)
 
 ## Lean verification
@@ -69,11 +71,21 @@ lake env lean Audit.lean
 | [Formula](HellyNumbers/Formula.lean) | `exact_formula` for the primes coprime to the modulus |
 | [Primorial](HellyNumbers/Primorial.lean) | `primorial_formula` for a full interval of units |
 | [Translates](HellyNumbers/Translates.lean) | `HellyNumber.translates` in the unit group, including sharpness |
+| [Support](HellyNumbers/Support.lean) | Bézout support and reduction from compatible families |
+| [Classification](HellyNumbers/Classification.lean) | Unique primitive representatives and converse |
+| [Count](HellyNumbers/Count.lean) | Exact threshold enumeration with eligible primes |
+| [Cubic](HellyNumbers/Cubic.lean) | Cubic overlap bound and exact formula |
+| [Small](HellyNumbers/Small.lean) | Exact value three below the four-point threshold for sufficiently large moduli |
+| [Boundary](HellyNumbers/Boundary.lean) | Five-point obstruction at modulus 127 and radius 15 |
 | [Square](HellyNumbers/Square.lean) and [Examples](HellyNumbers/Examples.lean) | Independent divisor bound and exact square-modulus cases through 23 |
 
 The two square-modulus files use a separate namespace, `HellyNumbers.Square`, with canonical
 unit representatives modulo $p^2$. At $h=p-1$, the Helly numbers are
 three for 3, 5 and 7, and four for 11, 13, 17, 19 and 23.
+
+After fetching the Lean cache, run `scripts/check.sh` for the build, axiom
+audit, Rust tests, witness comparison and paper compilation. This requires
+Rust with Cargo, TeX Live and latexmk in addition to Lean.
 
 ## Reproduce the finite search
 
@@ -89,6 +101,14 @@ To reproduce the four-element orbit and determinant table through 31, run
 
 ```sh
 cargo run --release --locked --manifest-path experiments/Cargo.toml --example four
+```
+
+The independent search checks all six graph types and the modulus
+boundary at radius 15. The output includes full deletion witnesses.
+
+```sh
+cargo test --release --locked --manifest-path experiments/Cargo.toml --test oracle
+cargo run --release --locked --manifest-path experiments/Cargo.toml --example oracle
 ```
 
 ## Build the paper

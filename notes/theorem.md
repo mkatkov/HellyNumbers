@@ -9,7 +9,7 @@ The exact formula is proved in [Lean](../HellyNumbers/Formula.lean), with
 the [primorial specialization](../HellyNumbers/Primorial.lean) and
 [translation to intersections of sets](../HellyNumbers/Translates.lean).
 The [square-modulus results](../HellyNumbers/Examples.lean) give all
-odd primes through 23. See also the [wider range on paper](lattice.md).
+odd primes through 23. See also the [formalized cubic extension](cubic.md) and the [area argument](lattice.md).
 
 ## Theorem
 

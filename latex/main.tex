@@ -27,9 +27,8 @@ and relate the threshold to the minimum support of integer solutions
 of a single equation.
 This also classifies minimal obstructions of size at least five and
 counts extremizers at the thresholds. A lattice argument extends the
-formula to $j^3N>32h^2$. The exact bound in the range $N>h^2$ has a
-Lean formalization. We distinguish its scope from the further results
-proved here.
+formula to $j^3N>32h^2$. The exact bounds, the classification and the
+threshold count have been formalized in Lean.
 \end{abstract}
 
 \section{The certificate problem}
@@ -495,6 +494,57 @@ For instance at $p=17$ only two of twelve orbits have compatible choices.
 Thus restricting the search to primitive sets from
 Theorem~\ref{thm:classes} misses most of the orbits in this case.
 
+\subsection{All possible determinant graphs}
+
+Join deletions $i,j$ when $\Delta_{ij}\ne0$. Up to isomorphism there
+are exactly six possibilities over all admissible moduli. Indeed the
+parity argument permits zero, two, four or six edges. Two edges are
+adjacent or disjoint, and complementation gives the four-edge cases.
+All six occur already at $N=29^2$, $h=28$. Table~\ref{tab:graphs}
+gives explicit witnesses. The entries of $a$ are the respective
+deletion multipliers. Each triple can be checked directly. To exclude
+a full fit it suffices to check the integers $1,\ldots,28$ since
+the first entry is one. We include these as finite calculations.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Graph & $U$ & $a$ \\
+\midrule
+Empty & $(1, 2, 119, 279)$ & $(410, 21, 12, 14)$ \\
+Two adjacent edges & $(1, 2, 62, 93)$ & $(407, 27, 9, 14)$ \\
+Matching & $(1, 2, 61, 390)$ & $(414, 28, 13, 14)$ \\
+Triangle with pendant edge & $(1, 2, 151, 300)$ & $(412, 28, 14, 11)$ \\
+Four-cycle & $(1, 2, 62, 124)$ & $(407, 27, 7, 14)$ \\
+Complete & $(1, 33, 161, 201)$ & $(230, 21, 25, 26)$ \\
+\bottomrule
+\end{tabular}
+\caption{Representatives of all six graph types at $p=29$.}
+\label{tab:graphs}
+\end{table}
+
+\subsection{A nonmonotone boundary}
+
+For $h=15$ we enumerated every modulus $30<N\le225$ coprime to $15!$.
+The values at $N=103,107,113,127$ are respectively $4,5,4,5$.
+In particular the equality with the predicted value need not be
+monotone in the modulus. The last exception in this search is $127$.
+Theorem~\ref{thm:exact} excludes any larger exception above $225$.
+At $127$ the five entries $1,2,19,38,40$ have deletion multipliers
+$60,13,3,6,7$, and no common fit. The usual four-element construction
+also remains minimal here, so checking that construction alone would
+miss the failure of the upper bound.
+
+The enumeration anchors one index at one and extends increasing
+lists of unsigned units. For each multiplier record whether it fits
+the prefix or misses just one index, discarding it after two misses.
+Every index in the prefix must have a multiplier missing it alone,
+since a final deletion witness restricts to such a multiplier.
+Consequently the search can prune any prefix lacking such a witness
+and stop at the first infeasible prefix. There is no size cutoff
+in the modulus search.
+
 \section{Consequences and questions}
 
 For simultaneous modular approximation the formula gives a local
@@ -517,8 +567,8 @@ has size at most $j+1$ in the stated range.
 
 Several questions remain. How large can $N$ be relative to $h$ when the
 formula fails? In particular, is the cubic dependence on overlap size
-in Lemma~\ref{lem:overlap} optimal for actual obstructions? Which graphs
-on four deletions arise by joining pairs with nonzero determinant?
+in Lemma~\ref{lem:overlap} optimal for actual obstructions? For which moduli does
+each of the six determinant graphs occur?
 Can the incompatible orbits be parametrized? Finally, how far into the
 range of Theorem~\ref{thm:cubic} does uniqueness of primitive
 representatives persist? The overlap lemma concerns distinct deletions
@@ -535,11 +585,36 @@ and \texttt{HellyNumber.translates} in the namespace
 \texttt{HellyNumbers} give the arithmetic statements and the translation
 to arbitrary finite intersections, including sharpness. The library
 also treats $N=p^2$, $h=p-1$ for odd primes through $23$ separately.
-The formal proof of sharpness uses the same family as
-Lemma~\ref{lem:construct} under the hypothesis $N>h^2$.
-The support interpretation, asymptotic, classification, threshold counts,
-cubic extension and Corollary~\ref{cor:small} are paper arguments.
-The table is an independent finite computation.
+The declaration \texttt{cubic\_formula} proves Theorem~\ref{thm:cubic}
+under the displayed strict inequality. The formal proof selects a
+smallest enclosing subset using integer linear functionals and constructs
+an ordered chain from its exposed points. The declaration
+\texttt{helly\_and\_support} gives the support relation in the original
+range. In the wider range combine \texttt{support\_formula} and
+\texttt{cubic\_formula}.
+
+For the classification and count, the following entries specify
+the scope of the formalization.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Declaration & Result \\
+\midrule
+\texttt{classification} & Compatible families of size at least four \\
+\texttt{classification\_of\_five} & All obstructions of size at least five \\
+\texttt{PrimitiveSet.realize} & Realization and height bound \\
+\texttt{threshold\_classification} & Representatives at equality \\
+\texttt{threshold\_count} & Sum of products for their number \\
+\texttt{small\_formula} & Corollary~\ref{cor:small} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean checks the five-element obstruction at $127$ in
+\texttt{critical\_127}. The upper bound there, the other modulus searches
+and the graph tables are Rust computations. The asymptotic, the separate
+Pick argument, the refined index product and the graph parity proof
+remain paper arguments.
 This working draft was prepared with AI assistance and awaits
 independent mathematical and bibliographic review.
 
@@ -557,5 +632,8 @@ To reproduce Table~\ref{tab:four} with Rust and Cargo, run
 cargo run --release --locked --manifest-path experiments/Cargo.toml \
   --example four
 \end{verbatim}
+The example \texttt{oracle} reproduces the graph and modulus searches.
+The script \texttt{scripts/check.sh} runs the build, audit, regression
+tests, witness comparison and manuscript compilation.
 \input{references}
 \end{document}

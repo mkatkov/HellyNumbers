@@ -26,8 +26,12 @@ $$
 I. Aliev, J. De Loera, F. Eisenbrand, T. Oertel and R. Weismantel,
 [The Support of Integer Optimal Solutions, proof of Theorem 2](https://arxiv.org/pdf/1712.08923#page=5),
 use $P_k/p_i$ with $P_k$ the $k$th primorial. The gcd is one and deleting
-entry $i$ leaves gcd $p_i$. They credit an earlier construction of Cook,
-Fonlupt and Schrijver. Their signed optimization application differs from
+entry $i$ leaves gcd $p_i$. The original
+[Cook, Fonlupt and Schrijver example, p. 65](https://ir.cwi.nl/pub/10058/10058D.pdf#page=3)
+uses arbitrary distinct primes and signs chosen from a Bézout identity.
+Every term is necessary even for integer coefficients. The later paper
+[Sparse approximation in lattices and semigroups, §1.1](https://link.springer.com/article/10.1007/s10107-026-02340-6)
+cites Dubey and Liu while studying error at fixed support. Their signed optimization application differs from
 the unit-translate problem. These two sources already give the exact
 unrestricted one-row support threshold.
 
@@ -60,8 +64,8 @@ $$
 H(N,h)=1+F_N(h).
 $$
 The equality here compares extremal values. It does not imply every row
-can be lifted. The reduction and the support formulation are paper
-arguments. The repository verifies the prime-product formula directly.
+can be lifted. The [support reduction](../HellyNumbers/Support.lean) is now verified,
+alongside the direct prime-product formula.
 
 ## Independent motivation from vector rational reconstruction
 
@@ -174,8 +178,8 @@ uniform constant. This consequence is a proposed paper refinement.
   preceding power exists. In particular $M+h<N$ so the extra index
   remains distinct up to sign.
 
-These are manual checks. No formal verification of the cubic extension
-or exhaustive priority determination is claimed. Further searches should
+These manual checks are supplemented by the [Lean proof](../HellyNumbers/Cubic.lean).
+Priority remains undetermined. Further searches should
 track citations under integer linear rank, minimal Bézout support, bounded
 simultaneous reconstruction, maximal convex lattice polygons, and
 nonredundant generators of finite abelian groups.

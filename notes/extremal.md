@@ -3,7 +3,10 @@
 **Proof obligation.** Determine which families attain the Helly bound
 up to permutation, individual sign changes and a common unit multiplier.
 In particular, determine whether the private-prime construction exhausts
-the extremizers. These arguments are on paper.
+the extremizers. The [classification](../HellyNumbers/Classification.lean) and
+[threshold count](../HellyNumbers/Count.lean) are verified in Lean.
+The parity argument below is on paper. See the [independent enumeration](computation.md)
+for the six graph types.
 
 Use $h\ge3$, $N>h^2$, and the signed interval restricted to units as in
 [the theorem](theorem.md). A minimal obstruction has no common fitting

@@ -115,6 +115,17 @@ the passage to this auxiliary modulus and the quantitative inequalities.
   deletion-minimal failures. Searching only by the phrase
   “multiplicative translates” conflates these statistics.
 
+## Citation follow-up
+
+[Alon, Kravitz and Larson, introduction](https://arxiv.org/pdf/2006.00534#page=1)
+trace the existence question back to Nathanson. For a fixed finite nonempty
+subset of the integers, one can pass from a complement to a minimal one.
+[Biswas and Saha, On non-minimal complements](https://arxiv.org/pdf/2007.08507#page=1)
+discuss their results and give conditions excluding a set from being a
+minimal complement of any partner. Neither the existence argument nor
+that inverse exclusion question evaluates the maximum size for the fixed
+partner considered here.
+
 ## Search coverage and limits
 
 The search covered openly indexed papers, author manuscripts, publisher

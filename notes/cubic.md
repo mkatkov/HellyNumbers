@@ -3,7 +3,8 @@
 **Proof obligation.** Force proportionality on overlaps of deletion fits in a
 minimal obstruction. The [area argument](lattice.md) used every bounded
 lattice point equally. Minimality makes nonvertices expensive in lattice
-index. This yields the following paper proof, still to be formalized.
+index. The following proof is now [verified in Lean](../HellyNumbers/Cubic.lean).
+See the [formal geometry guide](geometry-check.md) for the chain construction.
 
 Use the notation of [the theorem](theorem.md). For $N>1$ let
 $\ell_1<\ell_2<\cdots$ enumerate primes coprime to $N$. Assume
@@ -12,7 +13,7 @@ For unit translates of the signed interval restricted to units,
 $$
                  j^3 N>32h^2\quad\Longrightarrow\quad H=j+1 .
 $$
-One may use the union with the Lean range $N>h^2$. The gain starts at
+One may use the union with the original range $N>h^2$. The gain starts at
 $j=4$ where the new condition is $N>h^2/2$.
 
 For context see [Cilleruelo and Garaev, Lemmas 2–3](https://arxiv.org/pdf/1404.5070#page=6)

@@ -1,22 +1,21 @@
-# Proof handoff
+# Research handoff
 
-**Next proof obligation.** Formalize the equivalence between compatible
-minimal obstructions and primitive vectors in [the classification](extremal.md).
-The existing [formal theorem](../HellyNumbers/Formula.lean) supplies the
-upper-bound argument and [its exposition](theorem.md) gives notation.
-Start with deletion fits, gluing and uniqueness, then the threshold count.
-This isolates the one exceptional size, four, where two-coordinate overlaps
-can have determinant of magnitude N.
+Start with the [assessment and execution record](program.md). The original
+four workstreams are integrated. Run `scripts/check.sh` after fetching
+the Mathlib cache. It checks the library, 25 axiom reports, the Rust
+tests, the saved witness file and the LaTeX build.
 
-The [cubic extension](cubic.md) can proceed independently. First check the
-nonvertex index lemma and the polygon constant. The older [linear
-bound](lattice.md) applies to arbitrary pairs of fits. The new argument
-needs minimality. Both new notes contain paper proofs. Before submission, extend the initial reviews of
-lattice polygons and on minimal infeasible translate
-families, and distinguish the formalized range in the manuscript.
+## Open directions
 
-Run the residue check from this repository with
-
-    cargo run --release --locked --manifest-path experiments/Cargo.toml --example four
-
-See the [parallel research program](program.md) for dependencies and verification steps.
+* **Cubic range.** Determine whether the exponent or the constant is
+  optimal for actual obstructions. The [geometry guide](geometry-check.md)
+  identifies the separate estimates and strict inequalities.
+* **Four-element families.** All six permitted graphs occur at 29.
+  Parametrize the incompatible classes of each graph and determine
+  the moduli where they occur. Use the [orbit data](computation.md).
+* **Thresholds.** Count classes between successive thresholds and
+  investigate whether the primitive classification survives farther
+  into the cubic range.
+* **Publication.** Independently review the prior-art comparisons,
+  graph parity proof, asymptotic and supplementary geometry. Obtain
+  subject-expert feedback before making a priority claim.

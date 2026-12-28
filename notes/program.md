@@ -2,13 +2,24 @@
 
 ## Recommendation
 
-Lead with the sharp certificate theorem for a common modular scale. A short
-paper can stand on the formally verified result alone. For a stronger paper
-I would add the classification and the cubic range after independent review.
-The classification tells us which data attain the worst case. The cubic
-bound tests how far the same answer survives beyond the original rigidity
-argument. The four-element classification can remain an explicit open
-problem without holding up either result.
+The four research workstreams are integrated. I would lead the paper
+with the modular certificate theorem and the cubic extension. The
+classification and count supply a second result with a different purpose,
+describing every extremal class at a threshold. The six determinant graph
+types are now realized. Classifying all incompatible quadruples within
+each type is still open.
+
+### Standalone assessment after verification
+
+These are subjective grades for this project, independent of any application.
+
+| Dimension | Grade | Reason |
+|---|---:|---|
+| Mathematical interest | 9/10 | A sharp formula, a classification and an unexpected nonmonotone boundary |
+| Originality | 7/10 | The modular passage and nonvertex argument look promising. Prime omission and the arithmetic threshold have direct precedents. Priority is uncertain. |
+| Proof reliability | 9.5/10 | The main results have kernel-checked proofs. Finite searches and several auxiliary arguments have separate evidence. |
+| Computational evidence | 9/10 | Two independent searches agree, with complete small-instance checks and explicit witnesses |
+| Publication readiness | 8/10 | A reproducible draft with a clear scope still needs expert review of novelty, exposition and attribution |
 
 There is a simple reason to care about the extremum. For prime
 $N>4h^2+1$, two translates of the complement of the signed interval
@@ -42,20 +53,28 @@ The search has established relevant prior work, not priority.
 |---|---|---|
 | Exact value for $N>h^2$, $h\ge\ell_2\ell_3$ | Lean, including translates and sharpness | Keep the hypotheses visible in every statement |
 | Specified prime squares through 23 | Separate Lean proofs | Avoid extrapolating the small cases |
-| Support interpretation and small-radius corollary | Manuscript proofs | Check the deletion gcd and strict determinant cutoff |
-| Classification and threshold counts | [Paper proof](extremal.md) | Verify the quotient by signs, scale and permutations |
-| $j^3N>32h^2$ | [Paper proof](cubic.md) and manual check | Independently verify the index step and uniform polygon estimate |
-| Four-element determinant histograms | [Reproducible Rust enumeration](../experiments/examples/four.rs) | Orbit stabilizers and independent enumeration |
-| Optimal range, incompatible four-element classes | Open | A sufficient inequality alone gives no counterexample |
+| Support interpretation and small-radius corollary | [Support](../HellyNumbers/Support.lean) and [Small](../HellyNumbers/Small.lean) | The small-radius bound is sufficient |
+| Classification and threshold counts | [Classification](../HellyNumbers/Classification.lean) and [Count](../HellyNumbers/Count.lean) | Four-element classification requires compatibility |
+| $j^3N>32h^2$ | [Cubic](../HellyNumbers/Cubic.lean) and [geometry guide](geometry-check.md) | The optimal constant is open |
+| Graph types and boundary | [Two enumerations](computation.md) and [formal counterexample](../HellyNumbers/Boundary.lean) | The exact upper bound at 127 uses exhaustive enumeration |
 
-The Lean build and the seven-declaration axiom audit pass with the
-standard axioms. The audit covers selected declarations. The Rust table
-is a separate computation. The largest gap in mathematical coverage is
-size four. At $p=17$ only two of twelve classes are compatible, and at
-$p=19$ only three of thirteen are. Any general classification that assumes
-a primitive lift for all quadruples would lose most examples in these cases.
+The verified software revision is `c113a85`. Run `scripts/check.sh` from the
+current checkout to include the revised manuscript in the verification.
 
-## Four agents, first round
+The expanded axiom audit covers 25 declarations. The independent Rust
+checks include 247 four-element orbits and all 38 full-unit moduli
+between 30 and 225 at radius 15. At 127 the predicted four fails even
+though the original four-element construction remains critical.
+
+## Original work allocation and acceptance criteria
+
+The sections below record the plan used to assign work. The agents used
+disjoint files in a shared working tree. After the parallel sessions ended,
+the coordinator completed the chain integration, threshold converse and
+count, and final verification. The code and tests above are the record
+of what ran. External publication review remains independent.
+
+### Four agents, first round
 
 Use separate branches or worktrees, one owner for each new file. Read the
 current modules as dependencies. Keep the existing declarations stable.
@@ -69,7 +88,7 @@ the manuscript. Do not update a shared dependency cache concurrently.
 | C. Geometry | In notes/geometry-check.md and HellyNumbers/Overlap.lean isolate the third-fit determinant, span and convexity argument. | Derive the nonvertex exclusion assuming $N^2>6h^3$ and $N>2h$. Handle the two retained points explicitly. State the lattice index consequence separately from the polygon bound. |
 | D. Computation | In experiments/tests and a new example implement a direct signed-unit oracle independent of the existing masks. | Check all deletions, full infeasibility and scaling orbits. Match the table for small primes, test stabilizers, and save explicit witnesses with the six determinant values. Give exact search limits and runtimes. |
 
-## Second round and integration
+### Second round and integration
 
 1. **A and B** combine the two directions into a bijection. A proves the
    eligible-prime support formula and the reduction to a row. B orders
