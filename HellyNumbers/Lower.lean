@@ -26,11 +26,11 @@ private theorem unit_prod (u : ∀ q ∈ T, IsUnit (q : ZMod N)) :
   rw [Nat.cast_prod]
   exact IsUnit.prod_iff.mpr u
 
-private theorem no_fit {P M C : ℕ} {A : ℕ → ℕ} (big : h ^ 2 < N) (one : 1 < N)
+private theorem no_fit {P M C : ℕ} {A : ℕ → ℕ} (one : 1 < N)
     (prime : ∀ q ∈ T, Nat.Prime q) (prod : P = ∏ q ∈ T, q)
     (nonempty : T.Nonempty) (unit : IsUnit (M : ZMod N))
     (large : h < M) (factor : M = C * P)
-    (eq : ∀ q ∈ T, A q * q = P) (short : ∀ q ∈ T, C * q < h) :
+    (eq : ∀ q ∈ T, A q * q = P) (short : ∀ q ∈ T, h + C * q * h < N) :
     ¬ Fits N h (insert M (T.image A)) := by
   haveI : Fact (1 < N) := ⟨one⟩
   rintro ⟨x,⟨a,ha,rep⟩,sz⟩
@@ -48,10 +48,7 @@ private theorem no_fit {P M C : ℕ} {A : ℕ → ℕ} (big : h ^ 2 < N) (one : 
       apply lt_of_le_of_lt (abs_sub _ _)
       rw [abs_mul,Int.abs_eq_natAbs,Int.abs_eq_natAbs,Int.abs_eq_natAbs,Int.natAbs_natCast]
       have upper := Nat.add_le_add (sz _ hm) (Nat.mul_le_mul_left (C * q) (sz _ mem))
-      have bound : h + C * q * h ≤ h ^ 2 := by
-        rw [sq,add_comm,← Nat.succ_mul]
-        exact Nat.mul_le_mul_right _ (short q hq)
-      exact_mod_cast upper.trans_lt (bound.trans_lt big)
+      exact_mod_cast upper.trans_lt (short q hq)
     have e := sub_eq_zero.mp (Int.eq_zero_of_abs_lt_dvd d est)
     rw [e,Int.natAbs_mul,Int.natAbs_natCast]
     exact dvd_mul_right ..
@@ -64,8 +61,10 @@ private theorem no_fit {P M C : ℕ} {A : ℕ → ℕ} (big : h ^ 2 < N) (one : 
   rw [← factor] at hi
   exact large.not_ge (hi.trans (sz _ hm))
 
-theorem Budget.lower (b : Budget N h T) (big : h ^ 2 < N) (one : 1 < N)
-    (many : 3 ≤ T.card) : ∃ U, Critical N h U ∧ U.card = T.card + 1 := by
+/-- A common construction for two primes and for the wider range at higher ranks. -/
+theorem Budget.lower_aux (b : Budget N h T) (one : 1 < N)
+    (many : 2 ≤ T.card) (size : (h ^ 2 < 2 ^ (T.card - 3) * N ∧ 2 * h < N ∧ 3 ≤ T.card)
+      ∨ h ^ 2 + h < N) : ∃ U, Critical N h U ∧ U.card = T.card + 1 := by
   let P := ∏ t ∈ T, t
   let A := fun q => ∏ t ∈ T.erase q, t
   have eq (q) (hq : q ∈ T) : A q * q = P := T.prod_erase_mul _ hq
@@ -89,22 +88,41 @@ theorem Budget.lower (b : Budget N h T) (big : h ^ 2 < N) (one : 1 < N)
       have le := le_of_not_gt (Nat.find_min ex (show k < Nat.find ex by omega))
       rw [pow_succ',mul_assoc]
       exact Nat.mul_le_mul_left r le
-  have short (q) (hq : q ∈ T) : C * q < h := by
-    obtain ⟨s,hs,t,ht,diff⟩ := one_lt_card.mp
-      (show 1 < (T.erase q).card by rw [card_erase_of_mem hq]; omega)
-    have e : r < A q := by
-      have lt : s < t * s := by
-        simpa using Nat.mul_lt_mul_of_pos_right (b.prime t (mem_erase.mp ht).2).one_lt
-          (b.prime s (mem_erase.mp hs).2).pos
-      have dv : t ∣ ∏ z ∈ (T.erase q).erase s, z :=
-        dvd_prod_of_mem (fun i => i) (mem_erase.mpr ⟨diff.symm,ht⟩)
-      have ap : 0 < A q := prod_pos fun i hi => (b.prime i (mem_erase.mp hi).2).pos
-      exact (least s (mem_erase.mp hs).2).trans_lt (lt.trans_le (Nat.le_of_dvd ap
-        (by unfold A; rw [← (T.erase q).prod_erase_mul _ hs]; exact mul_dvd_mul_right dv _)))
-    have pc : 0 < C * q := Nat.mul_pos (pow_pos (b.prime r hr).pos _) (b.prime q hq).pos
-    have lt := Nat.mul_lt_mul_of_pos_right e pc
-    rw [mul_left_comm (A q) C,eq q hq] at lt
-    exact lt_of_mul_lt_mul_left (lt.trans_le bound) (Nat.zero_le r)
+  have short (q) (hq : q ∈ T) : h + C * q * h < N := by
+    obtain ⟨s,hs⟩ := card_pos.mp (show 0 < (T.erase q).card by
+      rw [card_erase_of_mem hq]; omega)
+    let S := (T.erase q).erase s
+    have sc : S.card = T.card - 2 := by
+      unfold S
+      rw [card_erase_of_mem hs, card_erase_of_mem hq]; omega
+    have e : r * 2 ^ (T.card - 2) ≤ A q := by
+      unfold A
+      rw [← prod_erase_mul _ _ hs, mul_comm r, ← sc, ← prod_const]
+      exact Nat.mul_le_mul (prod_le_prod (by intros; omega) (fun t ht =>
+        (b.prime t (mem_erase.mp (mem_erase.mp ht).2).2).two_le))
+        (least s (mem_erase.mp hs).2)
+    have pc : C * q * 2 ^ (T.card - 2) ≤ h := by
+      apply Nat.le_of_mul_le_mul_left _ (b.prime r hr).pos
+      calc
+        _ = C * q * (r * 2 ^ (T.card - 2)) := by ring
+        _ ≤ C * q * A q := Nat.mul_le_mul_left _ e
+        _ = M := by rw [mul_assoc, mul_comm q, eq q hq]
+        _ ≤ _ := bound
+    obtain ⟨big,wide,more⟩ | small := size
+    swap
+    · have upper : C * q ≤ h :=
+        (Nat.le_mul_of_pos_right _ (by positivity)).trans pc
+      exact lt_of_le_of_lt (by
+        rw [sq,add_comm h]
+        exact Nat.add_le_add_right (Nat.mul_le_mul_right _ upper) _) small
+    have d : 2 * (C * q * h) < N := by
+      apply lt_of_mul_lt_mul_left _ (Nat.zero_le (2 ^ (T.card - 3)))
+      rw [show T.card - 2 = T.card - 3 + 1 by omega, pow_succ 2] at pc
+      calc
+        _ = C * q * (2 ^ (T.card - 3) * 2) * h := by ring
+        _ ≤ h ^ 2 := by rw [sq]; exact Nat.mul_le_mul_right _ pc
+        _ < _ := big
+    omega
   have um : IsUnit (M : ZMod N) := by
     unfold M C P
     rw [Nat.cast_mul,Nat.cast_pow]
@@ -113,7 +131,7 @@ theorem Budget.lower (b : Budget N h T) (big : h ^ 2 < N) (one : 1 < N)
     intro he
     obtain ⟨q,hq,e⟩ := mem_image.mp he
     exact large.not_ge (e ▸ b.bound q hq)
-  refine ⟨insert M (T.image A),⟨?_,no_fit big one b.prime rfl ne um large rfl eq short,?_⟩,?_⟩
+  refine ⟨insert M (T.image A),⟨?_,no_fit one b.prime rfl ne um large rfl eq short,?_⟩,?_⟩
   · intro i hi
     rcases mem_insert.mp hi with rfl|mem
     · exact um
@@ -143,5 +161,23 @@ theorem Budget.lower (b : Budget N h T) (big : h ^ 2 < N) (one : 1 < N)
   intro i hi j hj e
   have pa : 0 < A i := prod_pos fun t ht => (b.prime t (mem_erase.mp ht).2).pos
   exact Nat.eq_of_mul_eq_mul_left pa ((eq i hi).trans (by rw [e,eq j hj]))
+
+/-- The sharp construction only needs a weaker modulus bound as the budget grows. -/
+theorem Budget.lower_wide (b : Budget N h T)
+    (big : h ^ 2 < 2 ^ (T.card - 3) * N) (wide : 2 * h < N) (one : 1 < N)
+    (many : 3 ≤ T.card) : ∃ U, Critical N h U ∧ U.card = T.card + 1 := by
+  exact b.lower_aux one (by omega) (Or.inl ⟨big,wide,many⟩)
+
+theorem Budget.lower (b : Budget N h T) (big : h ^ 2 < N) (one : 1 < N)
+    (many : 3 ≤ T.card) : ∃ U, Critical N h U ∧ U.card = T.card + 1 := by
+  have hh : 2 ≤ h := by
+    obtain ⟨q,hq⟩ := card_pos.mp (by omega : 0 < T.card)
+    obtain ⟨s,hs⟩ := card_pos.mp (show 0 < (T.erase q).card by
+      rw [card_erase_of_mem hq]; omega)
+    exact (b.prime s (mem_erase.mp hs).2).two_le.trans
+      ((Nat.le_of_dvd (prod_pos fun i hi => (b.prime i (mem_erase.mp hi).2).pos)
+      (dvd_prod_of_mem (fun i => i) hs)).trans (b.bound q hq))
+  exact b.lower_wide (big.trans_le (Nat.le_mul_of_pos_left _ (by positivity)))
+    (by nlinarith) one many
 
 end HellyNumbers

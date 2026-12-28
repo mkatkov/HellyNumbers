@@ -7,10 +7,15 @@ open Finset
 
 variable {N h : ℕ} {U : Finset ℕ}
 
-theorem Critical.glue (c : Critical N h U) (big : h ^ 2 < N) (one : 1 < N)
-    (many : 5 ≤ U.card) :
-    ∃ z : ℕ → ℤ, Represents N U z ∧ ∀ k ∈ U, ∀ i ∈ U.erase k,
-      (z i).natAbs ≤ h * (U.erase k).gcd (fun j => (z j).natAbs) := by
+/-- A choice of deletion fits whose common restrictions are proportional. -/
+def Compatible (N h : ℕ) (U : Finset ℕ) : Prop :=
+  ∃ x : ℕ → ℕ → ℤ, (∀ k ∈ U, Represents N (U.erase k) (x k)) ∧
+    (∀ k ∈ U, Small h (U.erase k) (x k)) ∧
+    ∀ k ∈ U, ∀ l ∈ U, ∀ i ∈ U.erase k, i ∈ U.erase l →
+      ∀ j ∈ U.erase k, j ∈ U.erase l → x k i * x l j = x l i * x k j
+
+theorem Critical.compatible (c : Critical N h U) (big : h ^ 2 < N) (one : 1 < N)
+    (many : 5 ≤ U.card) : Compatible N h U := by
   haveI : Fact (1 < N) := ⟨one⟩
   choose! x rep small using fun k hk => c.drop k hk
   have nz {k i} (hk : k ∈ U) (hi : i ∈ U.erase k) : x k i ≠ 0 := by
@@ -37,6 +42,21 @@ theorem Critical.glue (c : Critical N h U) (big : h ^ 2 < N) (one : 1 < N)
       (fun _ ha _ hb ne => c.distinct (mem_erase.mp (sub ha)).2
         (mem_erase.mp (sub hb)).2 ne (rep k hk) (sub ha) (sub hb))
       (mem_erase.mpr ⟨(mem_erase.mp il).1,ik⟩) (mem_erase.mpr ⟨(mem_erase.mp jl).1,jk⟩)
+  exact ⟨x,rep,small,fun _ hk _ hl _ ik il _ jk jl => eq hk hl ik il jk jl⟩
+
+theorem Critical.glue_of_compatible (c : Critical N h U) (one : 1 < N)
+    (many : 4 ≤ U.card) (compat : Compatible N h U) :
+    ∃ z : ℕ → ℤ, Represents N U z ∧ ∀ k ∈ U, ∀ i ∈ U.erase k,
+      (z i).natAbs ≤ h * (U.erase k).gcd (fun j => (z j).natAbs) := by
+  haveI : Fact (1 < N) := ⟨one⟩
+  obtain ⟨x,rep,small,agree⟩ := compat
+  have eq {k l i j} (hk : k ∈ U) (hl : l ∈ U)
+      (ik : i ∈ U.erase k) (il : i ∈ U.erase l)
+      (jk : j ∈ U.erase k) (jl : j ∈ U.erase l) :
+      x k i * x l j = x l i * x k j := agree k hk l hl i ik il j jk jl
+  have nz {k i} (hk : k ∈ U) (hi : i ∈ U.erase k) : x k i ≠ 0 := by
+    have v := (rep k hk).unit (fun t ht => c.unit t (mem_erase.mp ht).2) hi
+    exact fun e => v.ne_zero (by rw [e,Int.cast_zero])
   obtain ⟨a,ha,b,hb,ab⟩ := one_lt_card.mp (by omega : 1 < U.card)
   obtain ⟨q,hq,out⟩ := exists_mem_notMem_of_card_lt_card
     (show ({a,b} : Finset ℕ).card < U.card by have := @card_le_two ℕ _ a b; omega)
@@ -91,5 +111,11 @@ theorem Critical.glue (c : Critical N h U) (big : h ^ 2 < N) (one : 1 < N)
   rw [prop i hi,mul_left_comm _ h,g]
   exact (Nat.mul_le_mul_left _ (small k hk i hi)).trans
     (by rw [← mul_assoc,mul_comm h]; exact Nat.le_mul_of_pos_right _ pos)
+
+theorem Critical.glue (c : Critical N h U) (big : h ^ 2 < N) (one : 1 < N)
+    (many : 5 ≤ U.card) :
+    ∃ z : ℕ → ℤ, Represents N U z ∧ ∀ k ∈ U, ∀ i ∈ U.erase k,
+      (z i).natAbs ≤ h * (U.erase k).gcd (fun j => (z j).natAbs) := by
+  exact c.glue_of_compatible one (by omega) (c.compatible big one many)
 
 end HellyNumbers
