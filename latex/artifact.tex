@@ -1,17 +1,7 @@
-% Replace the two empty values after the public software release.
-% Use the complete repository URL without a trailing slash, and the bare
-% version DOI of the proof archive (not the preprint DOI).
-\newcommand*{\ProofRepo}{}
-\newcommand*{\ProofDOI}{}
-\newcommand{\ProofCommit}{0acb3ff93503a155d762271df952d2992257bbe7}
+% Zenodo version DOI for the software release cited in the paper.
+\newcommand*{\ProofRepo}{https://github.com/mkatkov/HellyNumbers}
+\newcommand*{\ProofDOI}{10.5281/zenodo.25747794}
+\newcommand{\ProofCommit}{50b2bf1d4544aa303dd9d437bee72d20d07d54e9}
 \newcommand{\ProofLinks}{%
-  \ifx\ProofRepo\empty
-    GitHub (placeholder) \nolinkurl{github.com/OWNER/HellyNumbers}.
-  \else
-    \href{\ProofRepo/tree/\ProofCommit}{GitHub repository at the verified commit}.
-  \fi
-  \ifx\ProofDOI\empty
-    Archive DOI pending.
-  \else
-    \href{https://doi.org/\ProofDOI}{doi:\ProofDOI}.
-  \fi}
+  \href{\ProofRepo/tree/\ProofCommit}{GitHub repository at the verified commit}.
+  \href{https://doi.org/\ProofDOI}{doi:\ProofDOI}.}
