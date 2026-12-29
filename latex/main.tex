@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -103,7 +103,9 @@ identifies the formal statements and gives the verification commands.
 
 \section{The exact bound}\label{sec:main}
 List the primes coprime to $N$ as $\ell_1<\ell_2<\cdots$ and write
-$L_k=\prod_{i=2}^k\ell_i$ for $k\ge2$.
+$L_k=\prod_{i=2}^k\ell_i$ for $k\ge2$. Thus $L_2=\ell_2$ and
+$L_3=\ell_2\ell_3$. The omitted prime is $\ell_1$, which equals
+$2$ precisely when $N$ is odd.
 \begin{theorem}\label{thm:exact}
 Suppose $N>h^2$. If $h\ge L_3$, let $j$ be determined by
 $L_j\le h<L_{j+1}$. Then
@@ -112,10 +114,29 @@ $L_j\le h<L_{j+1}$. Then
 \]
 If $h<L_3$, then $H(N,h)\le4$.
 \end{theorem}
-We prove the bound in Sections~\ref{sec:fit} and~\ref{sec:primes}.
-Section~\ref{sec:cubic} also proves equality when $j^3N>32h^2$.
-Together these conditions give $N>h^2\min\{1,32/j^3\}$.
-The improvement begins at $j=4$.
+
+\paragraph{Scope of the results.}
+Sections~\ref{sec:fit} and~\ref{sec:primes} prove Theorem~\ref{thm:exact}.
+For $j\ge3$ and $L_j\le h<L_{j+1}$, neither this equality nor that of
+Theorem~\ref{thm:cubic} assumes compatibility. Since $j>0$,
+\[
+ N>h^2\min\{1,32/j^3\}
+ \quad\Longleftrightarrow\quad N>h^2\ \text{or}\ j^3N>32h^2.
+\]
+The square bound is weaker at $j=3$ and the cubic bound is weaker
+for $j\ge4$. The distinction between the value and the classification
+comes from the overlap size. To exclude $j+2$ indices we can compare
+fits on $j$ common indices. At equality only $j-1$ remain.
+
+For $N>h^2$ and $h\ge3$, Theorem~\ref{thm:classes} classifies all
+obstructions of size at least five and the compatible ones of size four.
+The count at $h=L_j$ has the same restriction
+(Theorem~\ref{thm:count}). Under $j^3N>32h^2$,
+Corollary~\ref{cor:cubicclasses} classifies compatible extremizers
+and counts them at the threshold. It covers every extremizer for
+$j\ge4$ if $N>h^2$ or $(j-1)^3N>32h^2$.
+Section~\ref{sec:four} completes all radii for $N>h^2+(h-1)^2$.
+
 \begin{corollary}\label{cor:full}
 If $N>h^2$, $h\ge15$ and $\gcd(h!,N)=1$, then with $P_k$ the product
 of the first $k$ primes,
@@ -263,12 +284,12 @@ $D\ge3$ and $h\ge15$, so $N>h+h^2/D$ and the construction applies.
 
 \section{Classification and threshold counts}\label{sec:classes}
 
-Let $h\ge3$ and $N>h^2$ in this section. Two families are equivalent
+Two families are equivalent
 if they differ by permutation, individual signs and multiplication by
 a common unit. These operations preserve the obstruction property.
 
 \begin{theorem}\label{thm:classes}
-For $m\ge5$, reduction modulo $N$ gives a bijection from unordered
+Suppose $h\ge3$ and $N>h^2$. For $m\ge5$, reduction modulo $N$ gives a bijection from unordered
 sets of $m$ distinct positive integers coprime to $N$ satisfying
 $\gcd_i W_i=1$ and~\eqref{eq:primitive} onto equivalence classes of
 obstructions of size $m$. For $m=4$ the same statement holds on
@@ -276,6 +297,8 @@ restricting the target to obstructions admitting compatible choices.
 In both cases $M\le h^2$.
 \end{theorem}
 \begin{proof}
+For $m\ge5$, two deletions have $m-2\ge3$ common indices, so
+Lemma~\ref{lem:rigid} gives compatibility automatically.
 Lemma~\ref{lem:glue} and individual changes of sign give the claimed
 positive representatives for every class in the target. They are
 distinct since equal absolute values would contradict distinctness
@@ -301,7 +324,7 @@ $M/d_l\le h$. Thus $d_i\le h$ and $M\le hd_i\le h^2$.
 \end{proof}
 
 \begin{theorem}\label{thm:count}
-At $h=L_j$ with $j\ge4$, the number of equivalence classes of
+Suppose $N>h^2$. At $h=L_j$ with $j\ge4$, the number of equivalence classes of
 obstructions of maximum size is
 \[
  \sum_{\substack{r=\ell_1^a<\ell_2\\ a\ge1}}
@@ -373,7 +396,7 @@ Let $2v$ be the number of vertices of $K$ and $t=s-v$.
 Write $L$ for the integer span of all $P_i$ and $L_V$ for the span of
 the vertices. Both have rank two.
 
-\smallskip\noindent\emph{Nonvertices.}
+\smallskip\noindent\emph{(i) Nonvertices.}
 Suppose $P_k$ is not a vertex. Take a third fit, deleting $k$ from
 the original family, and let $z_i$ denote its representatives.
 On the remaining common indices every three-row minor of the matrix
@@ -390,14 +413,21 @@ If $P_k=\sum_{i\ne k}n_iP_i$ for integers $n_i$ on the overlap,
 the first coordinate gives $u_k\equiv\sum_{i\ne k}n_i u_i\pmod N$
 by cancellation of $a$. Hence $f(P_k)=\sum_{i\ne k}n_i z_i$ is an
 integer representing the third multiplier times $u_k$. The third fit already covers all indices
-outside $S$, so this extends it to the full family, contradicting infeasibility. Thus adjoining
-one representative of each nonvertex pair to $L_V$, in any order,
-enlarges the lattice at every step by index at least two. Therefore
+outside $S$, so this extends it to the full family, contradicting infeasibility.
+
+Order the nonvertex pairs arbitrarily as $k_1,\ldots,k_t$.
+Set $L_0=L_V$ and $L_a=L_{a-1}+\Z P_{k_a}$ for $1\le a\le t$.
+The preceding contradiction excludes $P_{k_a}$ from the span over
+$\Z$ of \emph{all} other pairs, hence also from $L_{a-1}$.
+Each inclusion is strict between full-rank lattices, so
+$[L_a:L_{a-1}]\ge2$. Multiplying the indices gives
+$[L:L_V]\ge2^t$ since $L_t=L$. As $L\subseteq\Lambda$ and
+$\covol(\Lambda)=N$, we obtain
 \begin{equation}\label{eq:index}
  \delta=\covol(L_V)\ge 2^t\covol(L)\ge2^tN.
 \end{equation}
 
-\smallskip\noindent\emph{Vertices.}
+\smallskip\noindent\emph{(ii) Vertices.}
 Traverse half the polygon counterclockwise with edges $e_1,\ldots,e_v$
 and put $e_{v+1}=-e_1$. Consecutive edges have positive determinant
 at least $\delta$ since they belong to $L_V$. Put
@@ -422,12 +452,23 @@ H\"older's inequality and $a_{v+1}=a_1$ imply
 
 For $v\ge4$ we have $s^3\le v^3 2^{s-v}$, since
 $(1+1/v)^3\le2$ for each step, and~\eqref{eq:index} suffices.
+
+\smallskip\noindent\emph{(iii) Small polygons.}
 For $v=2$, two independent vertices give $\delta\le2h^2$.
-For $v=3$, two vertex pairs have the same sign of $x_i y_i$.
-They are independent since distinct extreme pairs cannot lie on a
-common line through the origin. Their cross products have the same
-sign, giving $\delta\le h^2$. In either case~\eqref{eq:index} gives
-$2^{s-3}N\le h^2$. Finally $s^3\le32\cdot2^{s-3}$ for $s\ge3$ by
+For $v=3$, the sign of $x_i y_i$ is defined since both coordinates
+represent units, and is unchanged by negating $P_i$. Two of the
+three pairs therefore have the same sign. Choose representatives
+$P_i,P_k$ of these pairs. If collinear, the shorter would lie inside
+the segment joining the longer to its negative, contradicting extremality.
+Thus their determinant is nonzero. In a basis of $L_V$ it is an
+integer multiple of the basis determinant. Since
+$(x_i y_k)(x_k y_i)=(x_i y_i)(x_k y_k)>0$, the two terms have the
+same sign and each has magnitude at most $h^2$. Hence
+\[
+ \delta\le |x_i y_k-x_k y_i|\le h^2.
+\]
+Using $t=s-2$ or $s-3$, respectively, in~\eqref{eq:index} gives
+$2^{s-3}N\le h^2$ in both cases. Finally $s^3\le32\cdot2^{s-3}$ for $s\ge3$ by
 checking $3,4$ and using the same ratio bound.
 \end{proof}
 
@@ -457,7 +498,27 @@ so Lemma~\ref{lem:construct} supplies the matching obstruction.
 
 \input{cubic-classes}
 
-\section{The exceptional case of four indices}\label{sec:four}
+\section{Four indices and the small-radius cases}\label{sec:four}
+
+\paragraph{Scope of the proofs and computations.}
+Proposition~\ref{prop:parity} treats four indices for $h\ge3$ and
+$N>h^2$. For $N>h^2+(h-1)^2$ the following results determine $H$
+without enumeration.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Radius & Value & Argument \\
+\midrule
+$1\le h<\ell_2$ & $0,2$ or $3$ & Cyclic intervals (Theorem~\ref{thm:low})\\
+$\ell_2\le h<L_3$ & $3$ & Determinant bound (Corollary~\ref{cor:small})\\
+$L_j\le h<L_{j+1}$, $j\ge3$ & $j+1$ & Theorem~\ref{thm:exact}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tables~\ref{tab:four} and~\ref{tab:graphs} concern only quadruples
+at $N=p^2$, $h=p-1$. Theorem~\ref{thm:fifteen} separately determines
+$H(N,15)$ for $N>30$ coprime to $15!$. Only $31<N\le225$ requires
+exhaustive search.
 
 Return to $h\ge3$ and $N>h^2$. Two deletions of a four-element
 obstruction retain just two common indices. For each pair of deletions
@@ -470,7 +531,7 @@ Every $\Delta_{ij}$ belongs to $\{0,\pm N\}$. Whether it vanishes is
 independent of choices by rigidity on each retained triple. In
 particular compatibility is equivalent to all six determinants vanishing.
 
-\begin{proposition}
+\begin{proposition}\label{prop:parity}
 The number of nonzero $\Delta_{ij}$ is even. It is zero if
 $N>h^2+(h-1)^2$.
 \end{proposition}
@@ -478,8 +539,10 @@ $N>h^2+(h-1)^2$.
 Write $\sigma_{ik}$ for the sign of $x^{(i)}_k$. A nonzero determinant
 is equivalent to the two cross products having opposite signs, since
 each has magnitude below $N$. Thus it occurs precisely when
-$\sigma_{ik}\sigma_{jl}\sigma_{il}\sigma_{jk}=-1$. In the product over
-all six pairs each sign occurs twice.
+$\sigma_{ik}\sigma_{jl}\sigma_{il}\sigma_{jk}=-1$. Fix $i\ne k$. The factor $\sigma_{ik}$
+occurs for exactly the deletion pairs $\{i,j\}$ with $j$ outside
+$\{i,k\}$. There are two choices for $j$. Thus the product over
+all six pairs is $+1$, giving the asserted parity.
 For the second assertion, the two absolute values from each deletion
 are distinct and at most $h$. The Euclidean norm of each restricted
 vector is at most $\sqrt{h^2+(h-1)^2}$. The determinant is bounded
@@ -614,13 +677,22 @@ Scale an obstruction by a multiplier fitting one deletion.
 Taking unsigned representatives leaves a single entry $u$ with
 $15<u\le N/2$ and a subset of $\{1,\ldots,15\}$, since repeated
 unsigned entries would be redundant. For each $u$, branch on including
-or excluding each short entry. To prove an upper bound $m$ we need
+or excluding each short entry in descending order. Every subset has
+one decision sequence. Deleting $u$ always leaves a fit by the unit $1$. To prove an upper bound $m$ we need
 only consider branches capable of selecting at least $m$ short entries.
 Maintain the intersection of the selected bit vectors including $u$,
 and one intersection omitting each selected short entry. If an omission
 leaves the intersection unchanged, it will still do so after any further
 intersections. Discard this branch. Once the full intersection is empty,
 no strict extension is minimal, so it suffices to check the current size.
+
+Each decision decreases the number of undecided entries by one.
+Even without pruning the depth is at most $15$ and there are at most
+$2^{16}-1$ nodes per $u$, including leaves. Thus each modulus requires
+at most $(\lfloor N/2\rfloor-15)(2^{16}-1)\le6\,356\,895$ nodes.
+At each internal node the inclusion test forms one multiplier mask by
+scanning $N$ residues and takes at most $15$ intersections of $N$-bit
+masks (one full mask and at most $14$ omissions).
 The search verifies the stated upper bounds. For each lower bound a
 separate calculation checks an explicit set, ruling out all common
 multipliers and exhibiting a fit for each deletion.
@@ -665,6 +737,8 @@ occur when $N\le h^2$ and $(j-1)^3N\le32h^2<j^3N$?
 Here the fits on each deletion have a unique direction, but different
 deletions share only $j-1$ indices.
 
+\par\noindent\begin{minipage}{\linewidth}
+\setlength{\parindent}{1em}
 \section*{AI and human contributions}
 Mikhail Katkov directed the research, requested a standalone formulation
 of the problem and proposed checking the computational results with
@@ -678,55 +752,12 @@ computational checks, and drafted and revised the manuscript.
 Mikhail Katkov identified the model and setting as GPT-6.3 Astra
 (medium.high effort). This designation applies to the main agent.
 The internal review process also used AI assistance.
+\end{minipage}
 
 \appendix
 \section{Verification and reproducibility}\label{app:verification}
 
-The Lean library proves the equality in Theorem~\ref{thm:exact} for
-$h\ge L_3$ and the exact formula of Corollary~\ref{cor:full}.
-The declarations \texttt{exact\_formula}, \texttt{primorial\_formula}
-and \texttt{HellyNumber.translates} in the namespace
-\texttt{HellyNumbers} give the arithmetic statements and the translation
-to arbitrary finite intersections, including sharpness. The library
-also treats $N=p^2$, $h=p-1$ for odd primes through $23$ separately.
-The declaration \texttt{cubic\_formula} proves Theorem~\ref{thm:cubic}
-under the displayed strict inequality. The formal proof selects a
-smallest enclosing subset using integer linear functionals and constructs
-an ordered chain from its exposed points. The declaration
-\texttt{helly\_and\_support} gives the support relation in the original
-range. In the wider range combine \texttt{support\_formula} and
-\texttt{cubic\_formula}.
-
-The divisibility argument in Proposition~\ref{prop:wide} and the cyclic
-interval argument in Theorem~\ref{thm:low} came from internal review
-reports. These reports are separate from journal peer review. In the formal proof the divisor can be
-smaller than $Q_i$. It suffices to retain one full deletion gcd and one
-prime from each remaining factor. The declaration
-\texttt{classification\_wide} uses the product condition directly.
-For the compatible cases of Corollary~\ref{cor:cubicclasses}, see
-\texttt{classification\_cubic} for the classification and
-\texttt{threshold\_classification\_cubic} for its threshold specialization. The additional overlap condition for
-all extremizers is implemented in \texttt{classification\_all\_cubic},
-and \texttt{Critical.deletion\_cubic} compares fits on a single deletion.
-The passage from signed reindexing to orbit counts is explained in the
-paper.
-
-For the original classification and count, the following entries specify
-the scope of the formalization.
-\begin{center}
-\begin{tabular}{ll}
-\toprule
-Declaration & Result \\
-\midrule
-\texttt{classification} & Compatible families of size at least four \\
-\texttt{classification\_of\_five} & All obstructions of size at least five \\
-\texttt{PrimitiveSet.realize} & Realization and height bound \\
-\texttt{threshold\_classification} & Representatives at equality \\
-\texttt{threshold\_count} & Sum of products for their number \\
-\texttt{small\_formula} & Corollary~\ref{cor:small} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\input{verification}
 
 In the namespace \texttt{Search}, \texttt{none\_31} excludes every
 obstruction at $31$ and \texttt{radius\_fifteen} proves the remaining
@@ -766,7 +797,11 @@ from the repository root.
 lake exe cache get
 scripts/check.sh
 \end{verbatim}
-The script builds the proofs in stages, prints axiom dependencies
+For the radius-$15$ proof alone, after fetching the cache run
+\begin{verbatim}
+lake build HellyNumbers.Search.Fifteen
+\end{verbatim}
+The full script builds the proofs in stages, prints axiom dependencies
 for 65 declarations, runs the Rust and Python checks and compiles
 the manuscript with \texttt{latexmk}.
 To reproduce Table~\ref{tab:four} with Rust and Cargo, run

@@ -1,0 +1,45 @@
+The table lists declarations relative to \texttt{HellyNumbers}.
+Each row identifies the formal result or the ingredients used in the
+paper. Run \texttt{lake build} for the whole table. To inspect any
+signature, put \texttt{import HellyNumbers} and, for example,
+\texttt{\#check HellyNumbers.cubic\_formula} on separate lines in
+\texttt{Inspect.lean} and run \texttt{lake env lean Inspect.lean}.
+
+\newcommand{\decl}[1]{\texttt{\detokenize{#1}}}
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.82\linewidth}@{}}
+\toprule
+Result & Lean declarations and scope \\
+\midrule
+\ref{thm:exact} & \decl{exact_formula} (equality), \decl{HellyNumber.translates} (intersection form).
+Below $L_3$ the paper uses \decl{Critical.upper} and \decl{Budget.cost_le} for $h\ge3$.\\
+\ref{cor:full} & \decl{primorial_formula} (finite formula). The asymptotic uses the prime number theorem on paper.\\
+\ref{cor:support} & \decl{helly_and_support} in the square range, \decl{support_formula} with \decl{cubic_formula} in the cubic range.\\
+\ref{lem:rigid} & \decl{rigid} (proportionality).\\
+\ref{lem:glue} & \decl{Critical.primitive}, \decl{PrimitiveLift.parameters}.\\
+\ref{prop:cost} & \decl{Critical.upper_of_compatible}, \decl{Budget.cost_le}.\\
+\ref{lem:construct} & \decl{Budget.lower_aux}, \decl{Budget.lower}, \decl{Budget.lower_wide} cover the two applications with their respective hypotheses.\\
+\ref{thm:classes} & \decl{classification}, \decl{classification_of_five}, \decl{PrimitiveSet.realize}.\\
+\ref{thm:count} & \decl{threshold_classification}, \decl{threshold_count} count representatives. The paper identifies these with orbits.\\
+\ref{prop:wide} & \decl{classification_wide}, \decl{PrimitiveLift.critical_wide}.\\
+\ref{thm:cubic} & \decl{cubic_formula} uses $32h^2<j^3N$ and $L_j\le h<L_{j+1}$, with \decl{cost N j} denoting $L_j$.\\
+\ref{lem:overlap} & \decl{Critical.overlap_bound} for arbitrary subsets of size at least three under $6h^3<N^2$. See \decl{Overlap.nonvertex}, \decl{Overlap.vertex_index} and \decl{Overlap.chain_polygon}.\\
+\ref{cor:cubicclasses} & \decl{Critical.deletion_cubic}, \decl{classification_cubic},
+\decl{threshold_classification_cubic}, \decl{classification_all_cubic}.\\
+\ref{prop:parity} & \decl{pair_rigid}, \decl{Critical.compatible_pair} give the norm cutoff. The parity proof is on paper.\\
+\ref{cor:small} & \decl{small_formula}.\\
+\ref{thm:fifteen} & \decl{Search.none_31}, \decl{Search.radius_fifteen}, \decl{Search.upper_sound} and \decl{Search.certificate_sound}.\\
+\ref{thm:low} & \decl{below_first_none}, \decl{below_first_two}, \decl{low_formula}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal polygon argument selects a smallest enclosing subset using
+integer linear functionals and constructs an ordered chain from its
+exposed points. The cubic estimate is independent of the preliminary
+Pick bound. In Proposition~\ref{prop:wide} the formal proof can use
+a smaller divisor than $Q_i$, retaining one full deletion gcd and one
+prime from each remaining factor. This divisibility argument and the
+cyclic interval argument in Theorem~\ref{thm:low} arose in internal
+review, separate from journal peer review.
