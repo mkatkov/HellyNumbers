@@ -1,0 +1,17 @@
+% Replace the two empty values after the public software release.
+% Use the complete repository URL without a trailing slash, and the bare
+% version DOI of the proof archive (not the preprint DOI).
+\newcommand*{\ProofRepo}{}
+\newcommand*{\ProofDOI}{}
+\newcommand{\ProofCommit}{0acb3ff93503a155d762271df952d2992257bbe7}
+\newcommand{\ProofLinks}{%
+  \ifx\ProofRepo\empty
+    GitHub (placeholder) \nolinkurl{github.com/OWNER/HellyNumbers}.
+  \else
+    \href{\ProofRepo/tree/\ProofCommit}{GitHub repository at the verified commit}.
+  \fi
+  \ifx\ProofDOI\empty
+    Archive DOI pending.
+  \else
+    \href{https://doi.org/\ProofDOI}{doi:\ProofDOI}.
+  \fi}

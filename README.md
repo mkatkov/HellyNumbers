@@ -158,6 +158,10 @@ cargo run --release --locked --manifest-path experiments/Cargo.toml --example or
 
 ## Build the paper
 
+The [aiXiv preparation guide](submission/README.md) describes attribution,
+the release citation, metadata and local PDF checks. To produce a review
+package without uploading, run `python3 submission/prepare.py`.
+
 With a standard TeX Live installation and latexmk, run
 
 ```sh

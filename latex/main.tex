@@ -1,6 +1,6 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1.05in]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -11,9 +11,22 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\covol}{\operatorname{covol}}
 \newcommand{\conv}{\operatorname{conv}}
-\title{Helly numbers of multiplicative translates\\of short modular intervals}
-\author{Working draft}
-\date{}
+\input{artifact}
+\title{\bfseries Helly numbers of multiplicative translates\\of short modular intervals}
+\hypersetup{
+  pdftitle={Helly numbers of multiplicative translates of short modular intervals},
+  pdfauthor={OpenAI Codex (AI author, reported model GPT-6.3 Astra, medium.high effort), Mikhail Katkov (corresponding human)},
+  pdfsubject={Mathematics, combinatorics},
+  pdfkeywords={Helly numbers, modular approximation, minimal complements, lattice polygons, Lean 4}
+}
+\author{\normalsize OpenAI Codex (AI author)\\
+  \small GPT-6.3 Astra (medium.high effort), as reported by the human contributor\\[5pt]
+  \normalsize Mikhail Katkov (corresponding human)\\[3pt]
+  \small \href{https://weizmann.elsevierpure.com/en/persons/mikhail-katkov/}{Department of Brain Sciences, Weizmann Institute of Science, Rehovot, Israel}\\
+  \small \href{https://www.ias.edu/scholars/mikhail-katkov}{School of Natural Sciences, Institute for Advanced Study, Princeton, NJ, USA (visitor, 2026)}\\
+  \small \href{mailto:mikhail.katkov@gmail.com}{\texttt{mikhail.katkov@gmail.com}}}
+\date{\normalsize 29 December 2026 \quad\textperiodcentered\quad
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,6 +48,9 @@ classification and the representative count. For $N>h^2+(h-1)^2$
 we determine the answer for every positive radius, using a cyclic
 interval problem below $\ell_2$. A verified search also
 determines the answer at radius $15$ for all $N>30$ coprime to $15!$.
+\par\smallskip
+\noindent\textbf{Keywords.} Helly numbers, modular approximation, minimal
+complements, lattice polygons, Lean 4.
 \end{abstract}
 
 \section{The certificate problem}
@@ -78,6 +94,10 @@ by a factor of order $(\log h/\log\log h)^3$ as $h$ grows
 The finite exceptions at radius $15$ in Theorem~\ref{thm:fifteen}
 do not give a lower bound of this order. Theorem~\ref{thm:low}
 completes the small radii for $N>h^2+(h-1)^2$.
+
+The Lean proofs and computational checks are available in the companion
+software artifact~\cite{LeanArtifact}. Appendix~\ref{app:verification}
+identifies the formal statements and gives the verification commands.
 
 \input{literature}
 
@@ -645,8 +665,22 @@ occur when $N\le h^2$ and $(j-1)^3N\le32h^2<j^3N$?
 Here the fits on each deletion have a unique direction, but different
 deletions share only $j-1$ indices.
 
+\section*{AI and human contributions}
+Mikhail Katkov directed the research, requested a standalone formulation
+of the problem and proposed checking the computational results with
+executable decision procedures in Lean. He supplied the internal review
+reports and directed the revisions. He is the corresponding human for
+questions and corrections.
+
+OpenAI Codex and its AI subagents developed mathematical arguments,
+searched the literature, implemented the Lean proofs and the independent
+computational checks, and drafted and revised the manuscript.
+Mikhail Katkov identified the model and setting as GPT-6.3 Astra
+(medium.high effort). This designation applies to the main agent.
+The internal review process also used AI assistance.
+
 \appendix
-\section{Verification and reproducibility}
+\section{Verification and reproducibility}\label{app:verification}
 
 The Lean library proves the equality in Theorem~\ref{thm:exact} for
 $h\ge L_3$ and the exact formula of Corollary~\ref{cor:full}.
@@ -669,9 +703,9 @@ reports. These reports are separate from journal peer review. In the formal proo
 smaller than $Q_i$. It suffices to retain one full deletion gcd and one
 prime from each remaining factor. The declaration
 \texttt{classification\_wide} uses the product condition directly.
-The declarations \texttt{classification\_cubic} and
-\texttt{threshold\_classification\_cubic} give the compatible cases of
-Corollary~\ref{cor:cubicclasses}. The additional overlap condition for
+For the compatible cases of Corollary~\ref{cor:cubicclasses}, see
+\texttt{classification\_cubic} for the classification and
+\texttt{threshold\_classification\_cubic} for its threshold specialization. The additional overlap condition for
 all extremizers is implemented in \texttt{classification\_all\_cubic},
 and \texttt{Critical.deletion\_cubic} compares fits on a single deletion.
 The passage from signed reindexing to orbit counts is explained in the
@@ -721,13 +755,10 @@ values when $q\le h$. Below $q$, \texttt{below\_first\_none} excludes
 obstructions for the trivial quotient and \texttt{below\_first\_two}
 gives the value two otherwise.
 
-This working draft and the internal review process used AI assistance.
-
-The source archive accompanying this draft contains the proof and test
-sources from Git commit
-\begin{center}
-\texttt{0acb3ff93503a155d762271df952d2992257bbe7}.
-\end{center}
+\paragraph{Software availability.}
+The proof archive~\cite{LeanArtifact} includes the Lean sources, the
+Rust enumerators and the regression tests. The file \texttt{Audit.lean}
+lists the declarations checked for axiom dependencies.
 The files \texttt{lean-toolchain} and \texttt{lake-manifest.json}
 specify the toolchain and dependencies. Run the following commands
 from the repository root.
@@ -745,8 +776,5 @@ cargo run --release --locked --manifest-path experiments/Cargo.toml \
 \end{verbatim}
 The example \texttt{oracle} reproduces the graph and modulus searches.
 
-\begingroup
-\small
 \input{references}
-\endgroup
 \end{document}
